@@ -246,7 +246,7 @@ Os deslocamentos são multiplicados pela escala da camada, para o filhote se mex
 |---|---|
 | Ovo gerador | `mobmod:meerkat_spawn_egg` ("Meerkat Spawn Egg" / "Ovo Gerador de Suricato") |
 | Aba criativa | Spawn Eggs, logo depois do ovo de Cubo de Magma (em ordem alfabética, como os ovos vanilla) |
-| Textura do ovo | `textures/item/meerkat_spawn_egg.png`: o rosto do suricato de frente, no estilo dos outros ovos, com fundo transparente. Desenhado à mão como um mapa de pixels em `MeerkatTexture.EGG` |
+| Textura do ovo | `textures/item/meerkat_spawn_egg.png`: o rosto do suricato de frente, em tons de laranja e amarelo com a máscara preta, com fundo transparente. Fica como um mapa de pixels em `MeerkatTexture.EGG` |
 
 ## Traduções
 

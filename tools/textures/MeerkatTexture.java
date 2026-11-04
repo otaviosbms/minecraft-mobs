@@ -42,37 +42,35 @@ public class MeerkatTexture extends MobTexture {
     private static final int TAIL_TIP = 10;
 
     /**
-     * The spawn egg, a front view of the face: O outline, E ear, F fur, L light fur, D dark fur, M eye mask,
-     * W eye shine, C cream face, N nose, . transparent.
+     * The spawn egg, a front view of the face: O outline, C dark fur, H fur, D light fur, G pale snout and forehead,
+     * E and F eye mask, . transparent.
      */
     private static final String[] EGG = {
             "................",
-            "...OOOOOOOOOO...",
-            "..OLLLLFFLLLLO..",
-            "..OFLFFDDFFLFO..",
-            ".OOFFFFFFFFFFOO.",
-            "OEOMMMFLLFMMMOEO",
-            "OEMMWMMCCMMWMMEO",
-            "OEOMMMCCCCMMMOEO",
-            ".OOFCCCCCCCCFOO.",
-            "..OFCCCLLCCCFO..",
-            "..OFCCNNNNCCFO..",
-            "..ODCCNNNNCCDO..",
-            "...OFCCCCCCFO...",
-            "....ODCCCCDO....",
+            "................",
+            "...OO.OOOO.OO...",
+            "...OCODCCDOCO...",
+            "....OCDDDDCO....",
+            "....OEFGGFEO....",
+            "...OEFEGGEFEO...",
+            "...OEEDGGDEEO...",
+            "...OCCGGGGCCO...",
+            "...OHDDGGDDHO...",
+            "...OCHDDDDHCO...",
+            "....OCCCCCCO....",
             ".....OOOOOO.....",
+            "................",
+            "................",
             "................"
     };
     private static final Map<Character, Integer> EGG_COLORS = Map.of(
-            'O', 0x3a1e12,
-            'E', 0x6a341f,
-            'F', 0xdc9558,
-            'L', 0xefb87e,
-            'D', 0xb8743f,
-            'M', 0x5a2a18,
-            'W', 0xf4efe6,
-            'C', 0xf3d2a0,
-            'N', 0x2a140c
+            'O', 0xb55d18,
+            'C', 0xd98e29,
+            'H', 0xeb9a2c,
+            'D', 0xf2b535,
+            'G', 0xfac23e,
+            'E', 0x0d0d0d,
+            'F', 0x171717
     );
 
     public MeerkatTexture() {
