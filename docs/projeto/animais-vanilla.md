@@ -9,6 +9,7 @@ Animais adaptados:
 | Camelo (`minecraft:camel`) | Ajoelha (animação de sentar) | [camelo.md](../mobs/camelo.md) |
 | Tatu (`minecraft:armadillo`) | Enrola na carapaça | [tatu.md](../mobs/tatu.md) |
 | Raposa (`minecraft:fox`) | Enrolada no chão, de dia e na sombra | [raposa.md](../mobs/raposa.md) |
+| Sapo (`minecraft:frog`) | Agachado, como sempre | [sapo.md](../mobs/sapo.md) |
 
 ## O que muda e o que fica
 
@@ -72,6 +73,17 @@ Três cuidados:
 - O `getBreedOffspring` tem o método real e uma ponte gerada pelo compilador, por isso a injeção usa o descritor completo.
 - A raposa é a exceção ao horário: dorme de dia, pela IA do jogo. O `SleepGoal` vanilla dela acorda no mesmo tick uma raposa que dorme sem sombra ou fora de hora, então o mixin mantém o sono pedido por `fallAsleep()` até algo a acordar de verdade.
 
+### Mixins do sapo
+
+| Mixin | Alvo | O que faz |
+|---|---|---|
+| `FrogMixin` | `Frog` | Implementa `ModCreature` e injeta em `<init>`, `defineSynchedData`, `addAdditionalSaveData`/`readAdditionalSaveData`, `tick`, `customServerAiStep`, `getAmbientSound`, `finalizeSpawn`, `spawnChildFromBreeding` e `getBreedOffspring`. Acrescenta `canMate`, `mobInteract` e `actuallyHurt` chamando `super` |
+| `TadpoleMixin` | `Tadpole` | Só reduz o tamanho, junto com o sapo |
+
+Dois pontos diferentes dos outros:
+- **Tamanho:** é o único adaptado com outra escala. `FrogAdaptation.applyScale` muda o valor base do atributo `minecraft:scale` no construtor e de novo ao carregar, porque os atributos salvos sobrescrevem o valor. A hitbox acompanha no tick seguinte.
+- **Herança:** a cria passa por um bloco de ovas e por um girino, que não guardam os pais. O sapo novo sorteia sexo e variante no `finalizeSpawn`, com o motivo `CONVERSION`.
+
 ### Sono em IA de Brain
 
 Os animais do mod dormem pelo `SleepGoal`. O camelo usa Brain (`CamelAi`), então o goal não roda: o `CamelSleep` (`mob/camel/CamelSleep.java`) é chamado a cada tick do servidor depois da IA vanilla, com o mesmo `SleepSchedule`. A pose é a que o jogo já tem para o camelo descansar: ele **ajoelha** (`sitDown()`) e, ao acordar por qualquer motivo, **levanta** (`standUp()`).
@@ -79,6 +91,8 @@ Os animais do mod dormem pelo `SleepGoal`. O camelo usa Brain (`CamelAi`), entã
 O tatu faz o mesmo com o `ArmadilloSleep`. Para dormir, ele **enrola na carapaça** (`rollUp()`) e, ao acordar, desenrola (`rollOut()`). A exceção é quando um perigo o mantém enrolado: aí a IA vanilla cuida dele. Duas diferenças:
 - No jogo, só o comportamento de se esconder termina de enrolar (de `ROLLING` para `SCARED`), e ele só roda com perigo. Por isso o `ArmadilloSleep` faz essa troca sozinho para quem está dormindo.
 - Enrolar encolhe o hitbox, e o tatu sai do chão por um tick. Por isso, dormindo dentro da carapaça, ele não precisa estar no chão (`AnimalTraits.canSleep(false)`).
+
+O sapo usa o `FrogSleep`. Como não tem pose própria para isso, o `FrogMixin` simplesmente não roda o Brain enquanto ele dorme, em vez de bloquear cada comportamento. O controle de movimento roda à parte e continuaria indo para o último destino, por isso o `FrogSleep` o mantém parado.
 
 ## Lado cliente
 
@@ -130,6 +144,9 @@ O teste de loot continua só para os mobs criados, porque a loot do adaptado é 
 | `armadilloRollsUpToSleepAndRollsOutWhenItWakes` | Dormindo, o tatu enrola e fica enrolado. Ao acordar, desenrola |
 | `foxSleepFollowsTheGameFlag` | O sono da raposa e o do mod andam juntos, seja o jogo ou o mod que a acorde |
 | `foxKeepsItsVanillaCoat` | Filhote de pais árticos continua ártico e recebe a genética do mod |
+| `frogsAndTadpolesAreSmall` | Sapos e girinos ficam com a escala menor, e a hitbox acompanha |
+| `frogStaysPutWhileAsleep` | Dormindo, o sapo não se move nem acorda sozinho |
+| `femaleFrogLaysTheEggs` | É a fêmea que fica com as ovas, mesmo quando o macho inicia |
 
 ## Como adaptar o próximo animal
 

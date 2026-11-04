@@ -5,6 +5,7 @@ import com.otavi.mobmod.mob.camel.CamelAdaptation;
 import com.otavi.mobmod.mob.chimpanzee.ChimpanzeeMob;
 import com.otavi.mobmod.mob.elephant.ElephantMob;
 import com.otavi.mobmod.mob.fox.FoxAdaptation;
+import com.otavi.mobmod.mob.frog.FrogAdaptation;
 import com.otavi.mobmod.mob.meerkat.MeerkatMob;
 import com.otavi.mobmod.mob.sealion.SeaLionMob;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -34,7 +35,8 @@ public final class ModMobs {
     public static final List<AdaptedMob<?>> ADAPTED = List.of(
             CamelAdaptation.MOB,
             ArmadilloAdaptation.MOB,
-            FoxAdaptation.MOB
+            FoxAdaptation.MOB,
+            FrogAdaptation.MOB
     );
 
     private ModMobs() {

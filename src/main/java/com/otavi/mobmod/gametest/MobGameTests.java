@@ -19,6 +19,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.armadillo.Armadillo;
 import net.minecraft.world.entity.animal.fox.Fox;
@@ -593,6 +594,57 @@ public class MobGameTests {
         var cub = father.getBreedOffspring(helper.getLevel(), mother);
         helper.assertTrue(cub != null && cub.getVariant() == Fox.Variant.SNOW, "the cub of two snow foxes should be a snow fox");
         helper.assertTrue(creature(cub).getSkinVariant() != SkinVariant.NORMAL, "the cub should get the genes of the mod too");
+        helper.succeed();
+    }
+
+    /*==========*/
+    /*   FROG   */
+    /*==========*/
+
+    @GameTest(maxTicks = 100)
+    public void frogsAndTadpolesAreSmall(GameTestHelper helper) {
+        var frog = helper.spawn(EntityTypes.FROG, new BlockPos(1, 0, 1));
+        var tadpole = helper.spawn(EntityTypes.TADPOLE, new BlockPos(3, 0, 3));
+        creature(frog).setSex(Sex.FEMALE);
+        // The hitbox follows the scale attribute on the next tick
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(frog.getBbWidth() < 0.2F && frog.getBbHeight() < 0.2F, "frog should be small, its hitbox is " + frog.getBbWidth() + " x " + frog.getBbHeight());
+            helper.assertTrue(tadpole.getScale() == frog.getScale(), "tadpoles should shrink with the frogs");
+            creature(frog).setSex(Sex.MALE);
+            helper.runAfterDelay(2, () -> {
+                helper.assertTrue(frog.getBbWidth() < 0.25F, "a male frog should be small too, its hitbox is " + frog.getBbWidth());
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(maxTicks = 200)
+    public void frogStaysPutWhileAsleep(GameTestHelper helper) {
+        var frog = helper.spawn(EntityTypes.FROG, new BlockPos(2, 0, 2));
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(creature(frog).fallAsleep(), "frog could not fall asleep");
+            // Lets it finish sliding from whatever it was doing
+            helper.runAfterDelay(20, () -> {
+                var position = frog.position();
+                helper.runAfterDelay(80, () -> {
+                    helper.assertTrue(creature(frog).isAsleep(), "the frog woke up on its own");
+                    helper.assertTrue(frog.position().distanceTo(position) < 0.01, "a sleeping frog should not move, it went " + frog.position().distanceTo(position));
+                    creature(frog).wakeUp();
+                    helper.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest
+    public void femaleFrogLaysTheEggs(GameTestHelper helper) {
+        var male = helper.spawn(EntityTypes.FROG, new BlockPos(1, 0, 1));
+        var female = helper.spawn(EntityTypes.FROG, new BlockPos(1, 0, 1));
+        creature(male).setSex(Sex.MALE);
+        creature(female).setSex(Sex.FEMALE);
+        male.spawnChildFromBreeding(helper.getLevel(), female);
+        helper.assertTrue(female.getBrain().hasMemoryValue(MemoryModuleType.IS_PREGNANT), "the female should be the one to lay the eggs");
+        helper.assertFalse(male.getBrain().hasMemoryValue(MemoryModuleType.IS_PREGNANT), "a male should not lay eggs");
         helper.succeed();
     }
 

@@ -38,6 +38,7 @@ O estado é sincronizado com o cliente (`DATA_ASLEEP`) e suavizado entre ticks e
 | [Suricato](../mobs/suricato.md) | De barriga para baixo, esticado no chão (sem rolar: `applySleepPose` vazio no renderer) | Corpo deitado e rebaixado até a barriga encostar no chão, patas da frente esticadas para a frente com o queixo apoiado nelas, patas de trás esticadas para trás e a cauda enrolada para o lado. Só aparece onde ele não consegue cavar; nos outros lugares dorme na toca |
 | [Leão-marinho](../mobs/leao-marinho.md) | De barriga no chão (sem rolar: `applySleepPose` vazio no renderer) | Corpo rebaixado até a barriga encostar no chão, queixo apoiado, nadadeiras da frente coladas ao corpo e as de trás abertas para trás. Só dorme em terra: ao anoitecer, sai da água e vai para a margem |
 | [Camelo](../mobs/camelo.md) (vanilla adaptado) | Ajoelhado: a animação vanilla de sentar (sem rolar: `applySleepPose` vazio) | Pescoço baixo para a frente, olhos fechados. A IA vanilla não o levanta enquanto dorme; ao acordar, levanta com a animação do jogo |
+| [Sapo](../mobs/sapo.md) (vanilla adaptado) | Agachado, como sempre (sem rolar: `applySleepPose` vazio) | Cabeça um pouco mais baixa e olhos fechados. O Brain do jogo não roda enquanto ele dorme |
 | [Raposa](../mobs/raposa.md) (vanilla adaptado) | Enrolada no chão: a pose vanilla de dormir (sem rolar: `applySleepPose` vazio) | Dorme de dia, na sombra, pela IA do jogo. Olhos fechados pela textura de dormir do jogo |
 | [Tatu](../mobs/tatu.md) (vanilla adaptado) | Enrolado na carapaça: a animação vanilla de enrolar (sem rolar: `applySleepPose` vazio) | Fica enrolado mesmo com perigo por perto (a IA vanilla não espia nem desenrola); ao acordar, desenrola com a animação do jogo |
 
@@ -52,6 +53,7 @@ Os olhos são pintados na textura, então cada modelo tem duas pálpebras: placa
 | Suricato | 0x2x2 (nas laterais, dentro da máscara) | (90, 24) | Máscara escura com a linha preta dos cílios embaixo |
 | Leão-marinho | 0x2x3 (nas laterais da cabeça) | (204, 46) | Pelo com um vinco escuro embaixo, no lugar do olho |
 | Camelo (vanilla) | 1x1x2 (+0.05) sobre os olhos do jogo, adulto e filhote | (0, 96) / (8, 96); filhote (0, 54) / (8, 54) | Pintadas em tempo real com a cor do pelo, veja [animais vanilla](animais-vanilla.md#pálpebras-sobre-modelos-vanilla) |
+| Sapo (vanilla) | 3x2x3 (+0.05), a mesma caixa de cada olho | (26, 0) | Pintadas em tempo real com a cor do pelo |
 | Tatu (vanilla) | 0x1x1 nas laterais da cabeça, adulto e filhote | (0, 60) / (4, 60) | Pintadas em tempo real com a cor do pelo; aparecem enquanto ele enrola e desenrola |
 
 ## Raposa

@@ -10,7 +10,9 @@
     "ArmadilloMixin",
     "CamelMixin",
     "CamelRandomSittingMixin",
-    "FoxMixin"
+    "FoxMixin",
+    "FrogMixin",
+    "TadpoleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

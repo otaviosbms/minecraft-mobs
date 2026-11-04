@@ -29,7 +29,7 @@ O filhote é criado no `getBreedOffspring` de cada animal (o do `ModAnimal` ou o
 | Albino | 1% | `<mob>_albino.png` |
 | Melânico | 1% | `<mob>_melanistic.png` |
 
-**Herança:** o filhote pega a variante do pai ou da mãe. Além disso, todo filhote tem 1% de chance de nascer albino e 1% de nascer melânico, independente dos pais (mutação). Então dois albinos sempre têm filhotes raros, e dois normais raramente têm um.
+**Herança:** o filhote pega a variante do pai ou da mãe (exceto o [sapo](../mobs/sapo.md), que nasce de ovas e sorteia a variante ao crescer). Além disso, todo filhote tem 1% de chance de nascer albino e 1% de nascer melânico, independente dos pais (mutação). Então dois albinos sempre têm filhotes raros, e dois normais raramente têm um.
 
 As chances estão em `SkinVariant.NATURAL_CHANCE` e `SkinVariant.MUTATION_CHANCE`. A variante é salva no NBT como `SkinVariant: "normal"/"albino"/"melanistic"`.
 
