@@ -8,6 +8,7 @@ Animais adaptados:
 |---|---|---|
 | Camelo (`minecraft:camel`) | Ajoelha (animação de sentar) | [camelo.md](../mobs/camelo.md) |
 | Tatu (`minecraft:armadillo`) | Enrola na carapaça | [tatu.md](../mobs/tatu.md) |
+| Raposa (`minecraft:fox`) | Enrolada no chão, de dia e na sombra | [raposa.md](../mobs/raposa.md) |
 
 ## O que muda e o que fica
 
@@ -60,6 +61,17 @@ Todo gancho confere `CamelAdaptation.isAdapted(camel)`: o **camelo husk** (`mine
 
 O `ArmadilloAiMixin` mira um lambda (`lambda$static$2`), cujo nome é gerado pelo compilador. Se uma atualização do Minecraft mudar esse nome, o jogo para na inicialização com um erro de mixin, e o alvo precisa ser procurado de novo (é o lambda que chama `Armadillo.rollOut`).
 
+### Mixin da raposa
+
+| Mixin | Alvo | O que faz |
+|---|---|---|
+| `FoxMixin` | `Fox` | Implementa `ModCreature` e injeta em `defineSynchedData`, `addAdditionalSaveData`/`readAdditionalSaveData`, `tick`, `getAmbientSound`, `finalizeSpawn` e `getBreedOffspring`. A raposa só herda `canMate`, `mobInteract`, `actuallyHurt` e `customServerAiStep`, então o mixin acrescenta esses quatro chamando `super` |
+
+Três cuidados:
+- A classe `Fox` tem um `private void wakeUp()` com a mesma assinatura de `ModCreature.wakeUp()`. Na JVM, a chamada pela interface ignora o método privado e cai no `default`, mas o mixin **não pode declarar um método com esse nome**. Para acordar no jogo, ele usa `setSleeping(false)`, que é tudo o que o método vanilla faz.
+- O `getBreedOffspring` tem o método real e uma ponte gerada pelo compilador, por isso a injeção usa o descritor completo.
+- A raposa é a exceção ao horário: dorme de dia, pela IA do jogo. O `SleepGoal` vanilla dela acorda no mesmo tick uma raposa que dorme sem sombra ou fora de hora, então o mixin mantém o sono pedido por `fallAsleep()` até algo a acordar de verdade.
+
 ### Sono em IA de Brain
 
 Os animais do mod dormem pelo `SleepGoal`. O camelo usa Brain (`CamelAi`), então o goal não roda: o `CamelSleep` (`mob/camel/CamelSleep.java`) é chamado a cada tick do servidor depois da IA vanilla, com o mesmo `SleepSchedule`. A pose é a que o jogo já tem para o camelo descansar: ele **ajoelha** (`sitDown()`) e, ao acordar por qualquer motivo, **levanta** (`standUp()`).
@@ -88,7 +100,7 @@ Nenhuma textura da Mojang é copiada para o repositório. A cada recarga de recu
 2. pinta as pálpebras numa área livre da textura, com a cor do pelo ao lado dos olhos e um vinco um pouco mais escuro;
 3. registra como textura dinâmica em `mobmod:textures/entity/camel/camel<sufixo>.png`.
 
-Um resource pack que troque a textura do camelo muda as variantes também. Cada animal descreve a sua textura num `VanillaSkinSpec`, com os pixels dos olhos, um pixel de pelo para as pálpebras e as caixas UV das pálpebras.
+Um resource pack que troque a textura do camelo muda as variantes também. Cada animal descreve a sua textura num `VanillaSkinSpec`, com os pixels dos olhos, um pixel de pelo para as pálpebras e as caixas UV das pálpebras. Ele também pode trocar os tons do melânico, como a raposa, que é um pouco mais escura.
 
 ### Pálpebras sobre modelos vanilla
 
@@ -116,6 +128,8 @@ O teste de loot continua só para os mobs criados, porque a loot do adaptado é 
 | `camelKneelsToSleepAndGetsUpWhenItWakes` | Dormindo, ele ajoelha e a IA vanilla não o levanta por 4 s. Ao acordar, levanta |
 | `camelHuskIsNotAdapted` | O camelo husk fica como no jogo; o camelo é adaptado |
 | `armadilloRollsUpToSleepAndRollsOutWhenItWakes` | Dormindo, o tatu enrola e fica enrolado. Ao acordar, desenrola |
+| `foxSleepFollowsTheGameFlag` | O sono da raposa e o do mod andam juntos, seja o jogo ou o mod que a acorde |
+| `foxKeepsItsVanillaCoat` | Filhote de pais árticos continua ártico e recebe a genética do mod |
 
 ## Como adaptar o próximo animal
 

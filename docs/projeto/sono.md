@@ -6,7 +6,7 @@ Sistema global: todo mob que estende `ModAnimal` (`src/main/java/com/otavi/mobmo
 
 | Regra | Como funciona |
 |---|---|
-| Quando dorme | Quando escurece (`isDarkOutside()`), cada animal deita num momento diferente: em média 5 s depois de anoitecer |
+| Quando dorme | Quando escurece (`isDarkOutside()`), cada animal deita num momento diferente: em média 5 s depois de anoitecer. A [raposa](../mobs/raposa.md) é a exceção: dorme de dia, na sombra, como no jogo |
 | Onde | Onde estiver: no chão, fora da água. O chimpanzé que estiver na copa de uma árvore dorme lá em cima |
 | Quando acorda | De manhã: confere a cada 10 s se o dia já chegou, então o bando levanta aos poucos |
 | Acorda na hora | Ao levar dano, ao ganhar um alvo (um companheiro pediu ajuda), ao cair na água, ao sair do chão, ao ser preso numa guia, ao entrar em love mode ou montar/ser montado |
@@ -38,6 +38,7 @@ O estado é sincronizado com o cliente (`DATA_ASLEEP`) e suavizado entre ticks e
 | [Suricato](../mobs/suricato.md) | De barriga para baixo, esticado no chão (sem rolar: `applySleepPose` vazio no renderer) | Corpo deitado e rebaixado até a barriga encostar no chão, patas da frente esticadas para a frente com o queixo apoiado nelas, patas de trás esticadas para trás e a cauda enrolada para o lado. Só aparece onde ele não consegue cavar; nos outros lugares dorme na toca |
 | [Leão-marinho](../mobs/leao-marinho.md) | De barriga no chão (sem rolar: `applySleepPose` vazio no renderer) | Corpo rebaixado até a barriga encostar no chão, queixo apoiado, nadadeiras da frente coladas ao corpo e as de trás abertas para trás. Só dorme em terra: ao anoitecer, sai da água e vai para a margem |
 | [Camelo](../mobs/camelo.md) (vanilla adaptado) | Ajoelhado: a animação vanilla de sentar (sem rolar: `applySleepPose` vazio) | Pescoço baixo para a frente, olhos fechados. A IA vanilla não o levanta enquanto dorme; ao acordar, levanta com a animação do jogo |
+| [Raposa](../mobs/raposa.md) (vanilla adaptado) | Enrolada no chão: a pose vanilla de dormir (sem rolar: `applySleepPose` vazio) | Dorme de dia, na sombra, pela IA do jogo. Olhos fechados pela textura de dormir do jogo |
 | [Tatu](../mobs/tatu.md) (vanilla adaptado) | Enrolado na carapaça: a animação vanilla de enrolar (sem rolar: `applySleepPose` vazio) | Fica enrolado mesmo com perigo por perto (a IA vanilla não espia nem desenrola); ao acordar, desenrola com a animação do jogo |
 
 ### Pálpebras
@@ -52,6 +53,10 @@ Os olhos são pintados na textura, então cada modelo tem duas pálpebras: placa
 | Leão-marinho | 0x2x3 (nas laterais da cabeça) | (204, 46) | Pelo com um vinco escuro embaixo, no lugar do olho |
 | Camelo (vanilla) | 1x1x2 (+0.05) sobre os olhos do jogo, adulto e filhote | (0, 96) / (8, 96); filhote (0, 54) / (8, 54) | Pintadas em tempo real com a cor do pelo, veja [animais vanilla](animais-vanilla.md#pálpebras-sobre-modelos-vanilla) |
 | Tatu (vanilla) | 0x1x1 nas laterais da cabeça, adulto e filhote | (0, 60) / (4, 60) | Pintadas em tempo real com a cor do pelo; aparecem enquanto ele enrola e desenrola |
+
+## Raposa
+
+A [raposa](../mobs/raposa.md) mantém o sono do jogo: `Fox$SleepGoal` e `SeekShelterGoal` decidem quando ela dorme, de dia e na sombra, sem `SleepGoal` nem `SleepSchedule`. O `FoxMixin` só mantém o estado do jogo e o do mod iguais a cada tick, então ela tem o ronco, o "z Z z" e os mesmos motivos para acordar. Não tem pálpebras: o jogo troca para a textura `fox_sleep`, que já tem os olhos fechados.
 
 ## Suricato
 

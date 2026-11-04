@@ -15,6 +15,7 @@ Animais do jogo [adaptados](../projeto/animais-vanilla.md) às regras do mod:
 |---|---|---|---|---|---|
 | [Camelo](camelo.md) | `minecraft:camel` | Passivo (do jogo) | Vilas do deserto | 32 | 1.7 × 2.375 |
 | [Tatu](tatu.md) | `minecraft:armadillo` | Passivo (do jogo) | Savanas e badlands | 12 | 0.7 × 0.65 |
+| [Raposa](raposa.md) | `minecraft:fox` | Foge e caça (do jogo) | Taigas | 10 | 0.6 × 0.7 |
 
 Regras que valem para todos os mobs (sexo, reprodução, variantes de pele e barra de informações) estão em [genetica.md](../projeto/genetica.md), [regeneracao.md](../projeto/regeneracao.md) e [sono.md](../projeto/sono.md).
 

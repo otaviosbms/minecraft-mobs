@@ -41,8 +41,6 @@ public final class VanillaVariantTextures {
     private static final int ALBINO_LIGHT = 0xFFF6EC;
     private static final int ALBINO_EYE_DARK = 0x7A1A22;
     private static final int ALBINO_EYE_LIGHT = 0xC8424E;
-    private static final int MELANISTIC_DARK = 0x16110D;
-    private static final int MELANISTIC_LIGHT = 0x5C4636;
     private static final int MELANISTIC_EYE = 0x0A0706;
     /**
      * The crease of a closed eye is the eyelid color darkened by this much: light, since vanilla eyes are thin dark
@@ -109,7 +107,7 @@ public final class VanillaVariantTextures {
                 boolean eye = eyes.contains(new VanillaSkinSpec.Pixel(x, y));
                 int rgb = switch (variant) {
                     case ALBINO -> eye ? lerp(ALBINO_EYE_DARK, ALBINO_EYE_LIGHT, light) : lerp(ALBINO_DARK, ALBINO_LIGHT, light);
-                    case MELANISTIC -> eye ? MELANISTIC_EYE : lerp(MELANISTIC_DARK, MELANISTIC_LIGHT, light);
+                    case MELANISTIC -> eye ? MELANISTIC_EYE : lerp(spec.melanisticDark(), spec.melanisticLight(), light);
                     case NORMAL -> argb;
                 };
                 image.setPixel(x, y, (argb & 0xFF000000) | (rgb & 0xFFFFFF));

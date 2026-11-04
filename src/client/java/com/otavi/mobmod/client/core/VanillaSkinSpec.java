@@ -15,8 +15,21 @@ import java.util.List;
  * @param furX    a fur pixel next to the eyes, whose color the eyelids take
  * @param furY    see {@code furX}
  * @param eyelids UV boxes of the eyelid parts added to the model, painted into free space of the texture
+ * @param melanisticDark  color of the darkest fur of the melanistic variant
+ * @param melanisticLight color of the lightest fur of the melanistic variant
  */
-public record VanillaSkinSpec(Identifier source, String name, List<Pixel> eyes, int furX, int furY, List<UvBox> eyelids) {
+public record VanillaSkinSpec(Identifier source, String name, List<Pixel> eyes, int furX, int furY, List<UvBox> eyelids,
+                              int melanisticDark, int melanisticLight) {
+    private static final int MELANISTIC_DARK = 0x16110D;
+    private static final int MELANISTIC_LIGHT = 0x5C4636;
+
+    /**
+     * With the melanistic colors shared by the adapted animals.
+     */
+    public VanillaSkinSpec(Identifier source, String name, List<Pixel> eyes, int furX, int furY, List<UvBox> eyelids) {
+        this(source, name, eyes, furX, furY, eyelids, MELANISTIC_DARK, MELANISTIC_LIGHT);
+    }
+
     public record Pixel(int x, int y) {
     }
 

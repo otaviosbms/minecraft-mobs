@@ -12,6 +12,7 @@ import com.otavi.mobmod.mob.sealion.SeaLion;
 import com.otavi.mobmod.mob.sealion.SeaLionMob;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.armadillo.Armadillo;
+import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
@@ -546,6 +548,52 @@ public class MobGameTests {
                 helper.succeedWhen(() -> helper.assertFalse(armadillo.isScared(), "the armadillo stayed rolled up after waking up"));
             });
         });
+    }
+
+    /*=========*/
+    /*   FOX   */
+    /*=========*/
+
+    @GameTest(maxTicks = 200)
+    public void foxSleepFollowsTheGameFlag(GameTestHelper helper) {
+        var fox = helper.spawn(EntityTypes.FOX, new BlockPos(2, 0, 2));
+        // Lets it land first: it only sleeps on the ground
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(creature(fox).fallAsleep(), "fox could not fall asleep");
+            helper.assertTrue(fox.isSleeping(), "a sleeping fox should be in the vanilla sleeping state");
+            helper.runAfterDelay(10, () -> {
+                helper.assertTrue(creature(fox).isAsleep() && fox.isSleeping(), "the fox woke up on its own");
+                // Vanilla wakes it up when it gets a target: the mod follows
+                fox.setTarget(helper.spawn(EntityTypes.PIG, new BlockPos(5, 0, 5)));
+                helper.runAfterDelay(5, () -> {
+                    helper.assertFalse(fox.isSleeping(), "vanilla should wake up a fox with a target");
+                    helper.assertFalse(creature(fox).isAsleep(), "the mod should follow when vanilla wakes the fox up");
+                    fox.setTarget(null);
+                    helper.assertTrue(creature(fox).fallAsleep(), "fox could not fall back asleep");
+                    // The mod wakes it up when it gets hurt: vanilla follows
+                    fox.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 1.0F);
+                    helper.assertFalse(creature(fox).isAsleep(), "a hurt fox should wake up");
+                    helper.runAfterDelay(3, () -> {
+                        helper.assertFalse(fox.isSleeping(), "vanilla should follow when the mod wakes the fox up");
+                        helper.succeed();
+                    });
+                });
+            });
+        });
+    }
+
+    @GameTest
+    public void foxKeepsItsVanillaCoat(GameTestHelper helper) {
+        var father = helper.spawn(EntityTypes.FOX, new BlockPos(1, 2, 1));
+        var mother = helper.spawn(EntityTypes.FOX, new BlockPos(1, 2, 1));
+        father.setComponent(DataComponents.FOX_VARIANT, Fox.Variant.SNOW);
+        mother.setComponent(DataComponents.FOX_VARIANT, Fox.Variant.SNOW);
+        creature(father).setSkinVariant(SkinVariant.ALBINO);
+        creature(mother).setSkinVariant(SkinVariant.ALBINO);
+        var cub = father.getBreedOffspring(helper.getLevel(), mother);
+        helper.assertTrue(cub != null && cub.getVariant() == Fox.Variant.SNOW, "the cub of two snow foxes should be a snow fox");
+        helper.assertTrue(creature(cub).getSkinVariant() != SkinVariant.NORMAL, "the cub should get the genes of the mod too");
+        helper.succeed();
     }
 
     private static void sandFloor(GameTestHelper helper) {

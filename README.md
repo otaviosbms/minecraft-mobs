@@ -1,6 +1,6 @@
 # Minecraft Mobs
 
-Mod de mobs para Minecraft feito com **Fabric**. Adiciona quatro animais novos, o **Elefante**, das savanas, o **Chimpanzé**, das selvas, o **Suricato**, dos desertos, e o **Leão-marinho**, das praias. Também adapta animais que já existem no jogo, o **Camelo** e o **Tatu**, às mesmas regras: sexo, variantes de pele, barra de informações, regeneração e sono.
+Mod de mobs para Minecraft feito com **Fabric**. Adiciona quatro animais novos, o **Elefante**, das savanas, o **Chimpanzé**, das selvas, o **Suricato**, dos desertos, e o **Leão-marinho**, das praias. Também adapta animais que já existem no jogo, o **Camelo**, o **Tatu** e a **Raposa**, às mesmas regras: sexo, variantes de pele, barra de informações, regeneração e sono.
 
 | | |
 |---|---|
@@ -71,6 +71,7 @@ O animal continua sendo o do jogo, com o modelo, as animações, os sons, a IA, 
 |---|---|---|
 | **Camelo** (`minecraft:camel`) | Ajoelha com a animação de sentar do jogo e baixa o pescoço | [camelo.md](docs/mobs/camelo.md) |
 | **Tatu** (`minecraft:armadillo`) | Enrola na carapaça e fica enrolado até de manhã, mesmo com perigo por perto | [tatu.md](docs/mobs/tatu.md) |
+| **Raposa** (`minecraft:fox`) | Enrolada no chão, de dia e na sombra, como no jogo: é a única que não dorme à noite | [raposa.md](docs/mobs/raposa.md) |
 
 O camelo husk continua como no jogo. Como foi feita a adaptação: [animais vanilla](docs/projeto/animais-vanilla.md).
 
@@ -117,7 +118,7 @@ Cada mob vive no próprio pacote e é declarado uma vez numa `MobDefinition`. Re
 src/main/java/.../core/          MobDefinition, SpawnRule, AdaptedMob e ModMobs (lista de todos os mobs)
 src/main/java/.../entity/traits/ ModCreature e AnimalTraits: regras comuns a todos os animais
 src/main/java/.../mob/<nome>/    entidade e definição de cada mob (ou a adaptação de um animal do jogo)
-src/main/java/.../mixin/         mixins que adaptam animais do jogo (camelo, tatu)
+src/main/java/.../mixin/         mixins que adaptam animais do jogo (camelo, tatu, raposa)
 src/client/java/.../core/        ClientMob e ModMobsClient (lado cliente de todos os mobs)
 src/client/java/.../mob/<nome>/  modelo, renderer e registro cliente de cada mob
 src/client/java/.../datagen/     providers do datagen
