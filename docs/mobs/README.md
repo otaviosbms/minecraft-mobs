@@ -7,6 +7,7 @@ Ficha completa de cada mob do mod: atributos, IA, reprodução, variantes, spawn
 | [Elefante](elefante.md) | `mobmod:elephant` | Neutro | Savanas | 60 | 2.6 × 3.0 |
 | [Chimpanzé](chimpanze.md) | `mobmod:chimpanzee` | Neutro | Selvas | 24 | 0.8 × 1.05 |
 | [Suricato](suricato.md) | `mobmod:meerkat` | Neutro | Desertos | 10 | 0.4 × 0.6 |
+| [Leão-marinho](leao-marinho.md) | `mobmod:sea_lion` | Neutro | Praias | 30 | 1.1 × 0.85 |
 
 Animais do jogo [adaptados](../projeto/animais-vanilla.md) às regras do mod:
 

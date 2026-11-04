@@ -3,10 +3,12 @@
   "entity.mobmod.elephant": "Elephant",
   "entity.mobmod.feces": "Feces",
   "entity.mobmod.meerkat": "Meerkat",
+  "entity.mobmod.sea_lion": "Sea Lion",
   "item.mobmod.chimpanzee_spawn_egg": "Chimpanzee Spawn Egg",
   "item.mobmod.elephant_spawn_egg": "Elephant Spawn Egg",
   "item.mobmod.feces": "Feces",
   "item.mobmod.meerkat_spawn_egg": "Meerkat Spawn Egg",
+  "item.mobmod.sea_lion_spawn_egg": "Sea Lion Spawn Egg",
   "mobmod.sex.female": "Female",
   "mobmod.sex.male": "Male",
   "mobmod.skin_variant.albino": "Albino",
@@ -14,5 +16,6 @@
   "mobmod.skin_variant.normal": "Normal",
   "tag.item.mobmod.chimpanzee_food": "Food for Chimpanzees",
   "tag.item.mobmod.elephant_food": "Food for Elephants",
-  "tag.item.mobmod.meerkat_food": "Food for Meerkats"
+  "tag.item.mobmod.meerkat_food": "Food for Meerkats",
+  "tag.item.mobmod.sea_lion_food": "Food for Sea Lions"
 }

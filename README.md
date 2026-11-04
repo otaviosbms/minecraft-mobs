@@ -1,6 +1,6 @@
 # Minecraft Mobs
 
-Mod de mobs para Minecraft feito com **Fabric**. Adiciona três animais novos, o **Elefante**, das savanas, o **Chimpanzé**, das selvas, e o **Suricato**, dos desertos. Também adapta animais que já existem no jogo, o **Camelo** e o **Tatu**, às mesmas regras: sexo, variantes de pele, barra de informações, regeneração e sono.
+Mod de mobs para Minecraft feito com **Fabric**. Adiciona quatro animais novos, o **Elefante**, das savanas, o **Chimpanzé**, das selvas, o **Suricato**, dos desertos, e o **Leão-marinho**, das praias. Também adapta animais que já existem no jogo, o **Camelo** e o **Tatu**, às mesmas regras: sexo, variantes de pele, barra de informações, regeneração e sono.
 
 | | |
 |---|---|
@@ -48,7 +48,20 @@ Mod de mobs para Minecraft feito com **Fabric**. Adiciona três animais novos, o
 - **Reprodução:** olho de aranha e ovo. Só um macho e uma fêmea geram filhotes.
 - **Drops:** nenhum item.
 
-Fichas completas: [Elefante](docs/mobs/elefante.md), [Chimpanzé](docs/mobs/chimpanze.md) e [Suricato](docs/mobs/suricato.md).
+### Leão-marinho (`mobmod:sea_lion`)
+
+- **Tamanho:** cerca de 2,6 blocos do focinho às nadadeiras na fêmea. Machos são 35% maiores, cerca de 3,5 blocos.
+- **Comportamento:** neutro. Vive em grupos de 2 a 5 entre a areia e o mar, e o grupo ataca junto quem machucar um deles.
+- **Palmas:** de vez em quando, em terra, para, senta nas nadadeiras traseiras e bate palma com as dianteiras, latindo e encarando o jogador próximo. Com um jogador a até 10 blocos, faz isso em média a cada minuto; sozinho, a cada 5 minutos.
+- **Nado:** desajeitado em terra e rápido na água, onde mergulha e nada em todas as direções. Tem 4 minutos de fôlego e sobe para respirar. Alterna entre descansar na areia e nadar.
+- **Sono:** sai da água ao anoitecer e dorme de barriga na areia, com o queixo no chão.
+- **Animações:** andar com as nadadeiras chapadas no chão, nado em onda com as nadadeiras da frente batendo como asas, sentar, palmas e bote ao morder.
+- **Atributos:** 30 de vida, 4 de dano, sobe blocos de altura 1.
+- **Spawn:** praias (`#minecraft:is_beach`), nascendo na areia.
+- **Reprodução:** bacalhau e salmão crus. Só um macho e uma fêmea geram filhotes.
+- **Drops:** nenhum item.
+
+Fichas completas: [Elefante](docs/mobs/elefante.md), [Chimpanzé](docs/mobs/chimpanze.md), [Suricato](docs/mobs/suricato.md) e [Leão-marinho](docs/mobs/leao-marinho.md).
 
 ### Animais do jogo adaptados
 
@@ -72,6 +85,7 @@ O camelo husk continua como no jogo. Como foi feita a adaptação: [animais vani
 ![Variantes do elefante](docs/imagens/elefante-variantes.png)
 ![Variantes do chimpanzé](docs/imagens/chimpanze-variantes.png)
 ![Variantes do suricato](docs/imagens/suricato-variantes.png)
+![Variantes do leão-marinho](docs/imagens/leao-marinho-variantes.png)
 
 Detalhes em [genetica.md](docs/projeto/genetica.md), [regeneracao.md](docs/projeto/regeneracao.md) e [sono.md](docs/projeto/sono.md). Cada mob tem sua ficha completa em [docs/mobs](docs/mobs/README.md).
 

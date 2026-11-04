@@ -8,6 +8,8 @@ import com.otavi.mobmod.entity.traits.ModCreature;
 import com.otavi.mobmod.mob.chimpanzee.ChimpanzeeMob;
 import com.otavi.mobmod.mob.meerkat.Meerkat;
 import com.otavi.mobmod.mob.meerkat.MeerkatMob;
+import com.otavi.mobmod.mob.sealion.SeaLion;
+import com.otavi.mobmod.mob.sealion.SeaLionMob;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -412,6 +414,87 @@ public class MobGameTests {
             helper.assertTrue(first.isBurrowed(), "meerkat did not hide from the husk");
             helper.assertTrue(second.isBurrowed(), "meerkat did not hide from the husk");
         });
+    }
+
+    /*==============*/
+    /*   SEA LION   */
+    /*==============*/
+
+    @GameTest(maxTicks = 200)
+    public void seaLionSitsUpAndClaps(GameTestHelper helper) {
+        var seaLion = helper.spawn(SeaLionMob.TYPE, new BlockPos(2, 0, 2));
+        // Lets it land first: it only claps on the ground
+        helper.runAfterDelay(20, () -> {
+            seaLion.requestClap();
+            helper.runAfterDelay(SeaLion.SIT_LENGTH + SeaLion.CLAP_PERIOD + 5, () -> {
+                helper.assertTrue(seaLion.isClapping(), "sea lion should be clapping");
+                helper.assertTrue(seaLion.getSitAmount(1.0F) == 1.0F, "sea lion should be fully sitting up");
+                helper.assertTrue(seaLion.getClapTicks() > 0, "sea lion is sitting up but its flippers are not moving");
+                helper.assertTrue(seaLion.getNavigation().isDone(), "sea lion should stay still while it claps");
+                // Getting hurt ends the show
+                seaLion.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 1.0F);
+                seaLion.setLastHurtByMob(helper.spawn(EntityTypes.PIG, new BlockPos(5, 0, 5)));
+                helper.runAfterDelay(10, () -> {
+                    helper.assertFalse(seaLion.isClapping(), "a hurt sea lion should stop clapping");
+                    helper.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(maxTicks = 100)
+    public void seaLionDoesNotClapInTheWater(GameTestHelper helper) {
+        seaLionBeach(helper);
+        var seaLion = helper.spawn(SeaLionMob.TYPE, new BlockPos(5, 0, 3));
+        seaLion.requestClap();
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(seaLion.isInWater(), "sea lion should be in the pool");
+            helper.assertFalse(seaLion.isClapping(), "sea lion should not clap while swimming");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 400)
+    public void seaLionComesUpForAir(GameTestHelper helper) {
+        seaLionBeach(helper);
+        var seaLion = helper.spawn(SeaLionMob.TYPE, new BlockPos(5, 0, 3));
+        seaLion.setAirSupply(100);
+        helper.succeedWhen(() -> helper.assertTrue(seaLion.getAirSupply() > 200, "sea lion did not come up to breathe, air " + seaLion.getAirSupply()));
+    }
+
+    @GameTest(maxTicks = 400)
+    public void seaLionGoesToTheWaterAndBackAshore(GameTestHelper helper) {
+        seaLionBeach(helper);
+        var seaLion = helper.spawn(SeaLionMob.TYPE, new BlockPos(1, 2, 3));
+        helper.runAfterDelay(20, () -> {
+            helper.assertFalse(seaLion.isInWater(), "sea lion should start on the sand");
+            seaLion.requestCommute();
+            boolean[] swam = {false};
+            helper.succeedWhen(() -> {
+                if (!swam[0]) {
+                    swam[0] = seaLion.isUnderWater();
+                    if (swam[0]) {
+                        seaLion.requestCommute();
+                    }
+                    helper.assertTrue(swam[0], "sea lion did not get in the water");
+                }
+                helper.assertTrue(seaLion.onGround() && !seaLion.isInWater(), "sea lion did not come back ashore");
+            });
+        });
+    }
+
+    /**
+     * Sand two blocks high on the low x side, a pool two blocks deep on the other, walled in so the water stays.
+     */
+    private static void seaLionBeach(GameTestHelper helper) {
+        for (int x = 0; x < 8; x++) {
+            for (int z = 0; z < 7; z++) {
+                for (int y = 0; y < 2; y++) {
+                    boolean wall = x == 7 || z == 0 || z == 6;
+                    helper.setBlock(new BlockPos(x, y, z), wall ? Blocks.STONE : x < 3 ? Blocks.SAND : Blocks.WATER);
+                }
+            }
+        }
     }
 
     /*===========*/

@@ -5,6 +5,7 @@ import com.otavi.mobmod.client.mob.camel.CamelClient;
 import com.otavi.mobmod.client.mob.chimpanzee.ChimpanzeeClient;
 import com.otavi.mobmod.client.mob.elephant.ElephantClient;
 import com.otavi.mobmod.client.mob.meerkat.MeerkatClient;
+import com.otavi.mobmod.client.mob.sealion.SeaLionClient;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -24,6 +25,7 @@ public final class ModMobsClient {
             new ElephantClient(),
             new ChimpanzeeClient(),
             new MeerkatClient(),
+            new SeaLionClient(),
             // Adapted vanilla animals
             new CamelClient(),
             new ArmadilloClient()
