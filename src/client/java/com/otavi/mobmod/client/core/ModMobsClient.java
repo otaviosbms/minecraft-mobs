@@ -6,6 +6,7 @@ import com.otavi.mobmod.client.mob.chimpanzee.ChimpanzeeClient;
 import com.otavi.mobmod.client.mob.elephant.ElephantClient;
 import com.otavi.mobmod.client.mob.fox.FoxClient;
 import com.otavi.mobmod.client.mob.frog.FrogClient;
+import com.otavi.mobmod.client.mob.lion.LionClient;
 import com.otavi.mobmod.client.mob.meerkat.MeerkatClient;
 import com.otavi.mobmod.client.mob.sealion.SeaLionClient;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
@@ -28,6 +29,7 @@ public final class ModMobsClient {
             new ChimpanzeeClient(),
             new MeerkatClient(),
             new SeaLionClient(),
+            new LionClient(),
             // Adapted vanilla animals
             new CamelClient(),
             new ArmadilloClient(),

@@ -22,6 +22,7 @@ Clique no nome para ver a ficha completa.
 | [Chimpanzé](docs/mobs/chimpanze.md) | Selvas | Escala árvores e joga fezes |
 | [Suricato](docs/mobs/suricato.md) | Desertos | Vigia em pé e se esconde na toca |
 | [Leão-marinho](docs/mobs/leao-marinho.md) | Praias | Mergulha e bate palmas |
+| [Leão](docs/mobs/leao.md) | Savanas | Bando que se defende, leoas caçam juntas, macho de juba ruge |
 
 ### Do jogo, adaptados
 

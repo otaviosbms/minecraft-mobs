@@ -4,6 +4,7 @@ import com.otavi.mobmod.mob.armadillo.ArmadilloAdaptation;
 import com.otavi.mobmod.mob.camel.CamelAdaptation;
 import com.otavi.mobmod.mob.chimpanzee.ChimpanzeeMob;
 import com.otavi.mobmod.mob.elephant.ElephantMob;
+import com.otavi.mobmod.mob.lion.LionMob;
 import com.otavi.mobmod.mob.fox.FoxAdaptation;
 import com.otavi.mobmod.mob.frog.FrogAdaptation;
 import com.otavi.mobmod.mob.meerkat.MeerkatMob;
@@ -25,7 +26,8 @@ public final class ModMobs {
             ElephantMob.DEFINITION,
             ChimpanzeeMob.DEFINITION,
             MeerkatMob.DEFINITION,
-            SeaLionMob.DEFINITION
+            SeaLionMob.DEFINITION,
+            LionMob.DEFINITION
     );
 
     /**

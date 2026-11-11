@@ -6,6 +6,8 @@ import com.otavi.mobmod.entity.genetics.Sex;
 import com.otavi.mobmod.entity.genetics.SkinVariant;
 import com.otavi.mobmod.entity.traits.ModCreature;
 import com.otavi.mobmod.mob.chimpanzee.ChimpanzeeMob;
+import com.otavi.mobmod.mob.lion.Lion;
+import com.otavi.mobmod.mob.lion.LionMob;
 import com.otavi.mobmod.mob.meerkat.Meerkat;
 import com.otavi.mobmod.mob.meerkat.MeerkatMob;
 import com.otavi.mobmod.mob.sealion.SeaLion;
@@ -646,6 +648,66 @@ public class MobGameTests {
         helper.assertTrue(female.getBrain().hasMemoryValue(MemoryModuleType.IS_PREGNANT), "the female should be the one to lay the eggs");
         helper.assertFalse(male.getBrain().hasMemoryValue(MemoryModuleType.IS_PREGNANT), "a male should not lay eggs");
         helper.succeed();
+    }
+
+    /*==========*/
+    /*   LION   */
+    /*==========*/
+
+    @GameTest
+    public void lionessesDefendTheMaleOfThePride(GameTestHelper helper) {
+        var male = lion(helper, Sex.MALE, 1);
+        var lioness = lion(helper, Sex.FEMALE, 3);
+        var otherLioness = lion(helper, Sex.FEMALE, 4);
+        var attacker = helper.spawn(EntityTypes.PIG, new BlockPos(6, 0, 6));
+        male.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(attacker), 1.0F);
+        helper.assertTrue(lioness.getTarget() == attacker, "a lioness did not defend the male");
+        helper.assertTrue(otherLioness.getTarget() == attacker, "a lioness did not defend the male");
+        helper.succeed();
+    }
+
+    @GameTest
+    public void lionsDefendTheirCubs(GameTestHelper helper) {
+        var cub = lion(helper, Sex.FEMALE, 1);
+        cub.setAge(-24000);
+        var male = lion(helper, Sex.MALE, 3);
+        var lioness = lion(helper, Sex.FEMALE, 4);
+        var attacker = helper.spawn(EntityTypes.PIG, new BlockPos(6, 0, 6));
+        cub.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(attacker), 1.0F);
+        helper.assertTrue(male.getTarget() == attacker && lioness.getTarget() == attacker, "the adults did not defend the cub");
+        helper.succeed();
+    }
+
+    @GameTest
+    public void lionessesHuntTogetherAndMalesDoNot(GameTestHelper helper) {
+        var lioness = lion(helper, Sex.FEMALE, 1);
+        var otherLioness = lion(helper, Sex.FEMALE, 2);
+        var male = lion(helper, Sex.MALE, 3);
+        helper.assertFalse(male.isHungry(), "males should not hunt");
+        var sheep = helper.spawn(EntityTypes.SHEEP, new BlockPos(6, 0, 6));
+        lioness.setTarget(sheep);
+        helper.assertTrue(otherLioness.getTarget() == sheep, "the other lioness did not join the hunt");
+        helper.assertTrue(male.getTarget() == null, "the male joined the hunt");
+        helper.succeed();
+    }
+
+    @GameTest
+    public void thePrideSharesTheKill(GameTestHelper helper) {
+        var lioness = lion(helper, Sex.FEMALE, 1);
+        var male = lion(helper, Sex.MALE, 2);
+        var sheep = helper.spawn(EntityTypes.SHEEP, new BlockPos(1, 0, 2));
+        sheep.setHealth(1.0F);
+        lioness.doHurtTarget(helper.getLevel(), sheep);
+        helper.assertFalse(sheep.isAlive(), "the sheep survived the bite");
+        helper.assertTrue(lioness.isFed() && male.isFed(), "the pride did not eat the kill");
+        helper.assertFalse(lioness.isHungry(), "a fed lioness should not hunt");
+        helper.succeed();
+    }
+
+    private static Lion lion(GameTestHelper helper, Sex sex, int x) {
+        var lion = helper.spawn(LionMob.TYPE, new BlockPos(x, 0, 1));
+        lion.setSex(sex);
+        return lion;
     }
 
     private static void sandFloor(GameTestHelper helper) {

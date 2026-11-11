@@ -9,8 +9,8 @@ Sistema global: todo animal do mod ganha sexo, variante de pele e a barra de inf
 | Regra | Como funciona |
 |---|---|
 | Sorteio | 50% macho, 50% fêmea, no spawn natural, por ovo, por comando e no nascimento |
-| Tamanho | Machos ficam **15% maiores** pelo atributo vanilla `minecraft:scale` (hitbox e modelo crescem juntos). Ajustável por mob sobrescrevendo `maleScaleBonus()` (de `ModCreature`): o leão-marinho usa 35% |
-| Visual | Cada mob decide no modelo. No elefante, os machos têm presas longas e as fêmeas presas curtas |
+| Tamanho | Machos ficam **15% maiores** pelo atributo vanilla `minecraft:scale` (hitbox e modelo crescem juntos). Ajustável por mob sobrescrevendo `maleScaleBonus()` (de `ModCreature`): o leão-marinho usa 35% e o leão 20% |
+| Visual | Cada mob decide no modelo. No elefante, os machos têm presas longas e as fêmeas presas curtas; no leão, só o macho adulto tem juba |
 | Persistência | Salvo no NBT como `Sex: "male"/"female"` e sincronizado com o cliente |
 
 ## Reprodução

@@ -1,6 +1,6 @@
 # Visão geral do projeto
 
-Mod de mobs para Minecraft **26.3** usando **Fabric** (Loom `1.18-SNAPSHOT`, Fabric Loader `0.19.5`, Fabric API `0.161.0+26.3`), **Java 25**, mapeamentos Mojang. Hoje o mod adiciona quatro mobs, cada um com ovo de spawn: o **Elefante** (`mobmod:elephant`), o **Chimpanzé** (`mobmod:chimpanzee`), o **Suricato** (`mobmod:meerkat`) e o **Leão-marinho** (`mobmod:sea_lion`), e adapta animais do jogo às mesmas regras: o **Camelo** (`minecraft:camel`), o **Tatu** (`minecraft:armadillo`), a **Raposa** (`minecraft:fox`) e o **Sapo** (`minecraft:frog`). Veja [animais-vanilla.md](animais-vanilla.md). As fichas completas estão em [docs/mobs](../mobs/README.md). Todos os animais têm sexo, variantes de pele (normal, albino, melânico) e uma barra de informações.
+Mod de mobs para Minecraft **26.3** usando **Fabric** (Loom `1.18-SNAPSHOT`, Fabric Loader `0.19.5`, Fabric API `0.161.0+26.3`), **Java 25**, mapeamentos Mojang. Hoje o mod adiciona cinco mobs, cada um com ovo de spawn: o **Elefante** (`mobmod:elephant`), o **Chimpanzé** (`mobmod:chimpanzee`), o **Suricato** (`mobmod:meerkat`) o **Leão-marinho** (`mobmod:sea_lion`) e o **Leão** (`mobmod:lion`), e adapta animais do jogo às mesmas regras: o **Camelo** (`minecraft:camel`), o **Tatu** (`minecraft:armadillo`), a **Raposa** (`minecraft:fox`) e o **Sapo** (`minecraft:frog`). Veja [animais-vanilla.md](animais-vanilla.md). As fichas completas estão em [docs/mobs](../mobs/README.md). Todos os animais têm sexo, variantes de pele (normal, albino, melânico) e uma barra de informações.
 
 A arquitetura foi pensada para **dezenas de mobs**: cada mob vive no seu próprio pacote e é declarado uma única vez numa `MobDefinition`; o resto (registro, spawn, aba criativa, traduções, loot, tags, modelos de item e testes) é derivado dessa definição. Para o passo a passo, veja [como-adicionar-um-mob.md](como-adicionar-um-mob.md).
 
@@ -111,6 +111,7 @@ As texturas são geradas por código em `tools/textures/`, todas no mesmo estilo
 | `ChimpanzeeTexture.java` | Chimpanzé (256×256, modelo em detalhe dobrado) |
 | `MeerkatTexture.java` | Suricato (128×128, modelo detalhado) e o ovo dele, desenhado como mapa de pixels |
 | `SeaLionTexture.java` | Leão-marinho (256×256, modelo detalhado) e o ovo dele, desenhado como mapa de pixels |
+| `LionTexture.java` | Leão (256×256, modelo em detalhe dobrado, juba em mechas) e o ovo dele, desenhado como mapa de pixels |
 | `FecesTexture.java` | Item fezes (16×16) |
 
 Cada gerador documenta no topo o layout UV do modelo e grava `<mob>.png`, `<mob>_albino.png` e `<mob>_melanistic.png` com o mesmo desenho e paletas diferentes. Rode da raiz do projeto, passando a pasta de texturas:
