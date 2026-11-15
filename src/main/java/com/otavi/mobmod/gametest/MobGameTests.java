@@ -659,22 +659,25 @@ public class MobGameTests {
         var male = lion(helper, Sex.MALE, 1);
         var lioness = lion(helper, Sex.FEMALE, 3);
         var otherLioness = lion(helper, Sex.FEMALE, 4);
+        var otherMale = lion(helper, Sex.MALE, 5);
         var attacker = helper.spawn(EntityTypes.PIG, new BlockPos(6, 0, 6));
         male.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(attacker), 1.0F);
         helper.assertTrue(lioness.getTarget() == attacker, "a lioness did not defend the male");
         helper.assertTrue(otherLioness.getTarget() == attacker, "a lioness did not defend the male");
+        helper.assertTrue(otherMale.getTarget() == null, "only lionesses should defend the pride");
         helper.succeed();
     }
 
     @GameTest
-    public void lionsDefendTheirCubs(GameTestHelper helper) {
+    public void lionessesDefendTheCubs(GameTestHelper helper) {
         var cub = lion(helper, Sex.FEMALE, 1);
         cub.setAge(-24000);
         var male = lion(helper, Sex.MALE, 3);
         var lioness = lion(helper, Sex.FEMALE, 4);
         var attacker = helper.spawn(EntityTypes.PIG, new BlockPos(6, 0, 6));
         cub.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(attacker), 1.0F);
-        helper.assertTrue(male.getTarget() == attacker && lioness.getTarget() == attacker, "the adults did not defend the cub");
+        helper.assertTrue(lioness.getTarget() == attacker, "the lioness did not defend the cub");
+        helper.assertTrue(male.getTarget() == null, "only lionesses should defend the pride");
         helper.succeed();
     }
 

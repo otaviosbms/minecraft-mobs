@@ -42,8 +42,9 @@ import java.util.List;
 /**
  * A savanna predator that lives in prides, with the habits of real lions:
  * <ul>
- *     <li>The pride defends its own: when any lion is hurt (male, lioness or cub), every adult of the pride around
- *     charges the attacker. It never starts a fight with a player on its own.</li>
+ *     <li>The lionesses defend the pride: when any lion is hurt (male, lioness or cub), it fights back and every
+ *     lioness of the pride around charges the attacker. Males only fight for themselves. It never starts a fight
+ *     with a player on its own.</li>
  *     <li>Lionesses do the hunting, and they hunt together: when one goes after a sheep, pig, cow or rabbit, the other
  *     hungry lionesses around join her. Males do not hunt.</li>
  *     <li>The kill is shared: the whole pride around eats and is fed for 5 minutes, so nobody hunts again meanwhile.</li>
@@ -53,7 +54,8 @@ import java.util.List;
  *     <li>Lions rest most of the day: they sleep at night like the other animals and also nap through the hottest hours
  *     around noon ({@link LionSleepGoal}).</li>
  * </ul>
- * Males are 20% bigger than females and carry the mane (drawn by the model).
+ * Males are 20% bigger than females and carry the mane (drawn by the model). The melanistic variant is the
+ * black-maned lion, common in the wild ({@link #MELANISTIC_CHANCE}); only males show it.
  */
 public class Lion extends ModAnimal {
     private static final byte ATTACK_EVENT = 4;
@@ -63,6 +65,10 @@ public class Lion extends ModAnimal {
     public static final int ROAR_ANIMATION_LENGTH = 40;
     public static final int GROWL_ANIMATION_LENGTH = 20;
 
+    /**
+     * One lion in five is born with the black mane.
+     */
+    public static final float MELANISTIC_CHANCE = 0.2F;
     /**
      * How far the pride reaches: lions this close defend each other, hunt together and share the kill.
      */
@@ -183,14 +189,14 @@ public class Lion extends ModAnimal {
     }
 
     /**
-     * Every adult of the pride around charges the one who hurt a lion of the pride, waking up if it has to.
+     * Every lioness of the pride around charges the one who hurt a lion of the pride, waking up if she has to.
      */
     public void defendPride(LivingEntity attacker) {
         if (!attacker.isAlive() || !EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(attacker)) {
             return;
         }
         for (Lion lion : this.pride()) {
-            if (!lion.isBaby() && lion.getTarget() != attacker && lion.canAttack(attacker)) {
+            if (lion.getSex() == Sex.FEMALE && !lion.isBaby() && lion.getTarget() != attacker && lion.canAttack(attacker)) {
                 lion.setTarget(attacker);
             }
         }
@@ -374,6 +380,11 @@ public class Lion extends ModAnimal {
     @Override
     public double maleScaleBonus() {
         return 0.2;
+    }
+
+    @Override
+    public float melanisticChance() {
+        return MELANISTIC_CHANCE;
     }
 
     /*============*/

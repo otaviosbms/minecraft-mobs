@@ -32,22 +32,29 @@ public enum SkinVariant implements StringRepresentable {
     }
 
     public static SkinVariant rollNatural(RandomSource random) {
-        return rollRare(random, NATURAL_CHANCE, NORMAL);
+        return rollNatural(random, NATURAL_CHANCE);
+    }
+
+    /**
+     * Natural spawn of an animal with its own chance of the melanistic variant (albino stays rare).
+     */
+    public static SkinVariant rollNatural(RandomSource random, float melanisticChance) {
+        return rollRare(random, NATURAL_CHANCE, melanisticChance, NORMAL);
     }
 
     /**
      * The calf takes the variant of one of its parents, unless it mutates.
      */
     public static SkinVariant inherit(SkinVariant first, SkinVariant second, RandomSource random) {
-        return rollRare(random, MUTATION_CHANCE, random.nextBoolean() ? first : second);
+        return rollRare(random, MUTATION_CHANCE, MUTATION_CHANCE, random.nextBoolean() ? first : second);
     }
 
-    private static SkinVariant rollRare(RandomSource random, float chance, SkinVariant fallback) {
+    private static SkinVariant rollRare(RandomSource random, float albinoChance, float melanisticChance, SkinVariant fallback) {
         float roll = random.nextFloat();
-        if (roll < chance) {
+        if (roll < albinoChance) {
             return ALBINO;
         }
-        if (roll < chance * 2) {
+        if (roll < albinoChance + melanisticChance) {
             return MELANISTIC;
         }
         return fallback;

@@ -119,7 +119,7 @@ public final class AnimalTraits {
     public void onFinalizeSpawn(EntitySpawnReason reason) {
         if (reason != EntitySpawnReason.BREEDING) {
             this.setSex(Sex.random(this.owner.getRandom()));
-            this.setSkinVariant(SkinVariant.rollNatural(this.owner.getRandom()));
+            this.setSkinVariant(SkinVariant.rollNatural(this.owner.getRandom(), this.creature.melanisticChance()));
         }
     }
 

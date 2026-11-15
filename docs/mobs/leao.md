@@ -12,7 +12,7 @@
 
 ![Variantes do leão](../imagens/leao-variantes.png)
 
-Um predador das savanas que vive em bandos e segue os hábitos dos leões de verdade. O bando defende os seus: quem fere um leão, seja macho, leoa ou filhote, enfrenta todos os adultos por perto. Quem caça são as leoas, sempre juntas, e a presa é dividida com o bando inteiro. A leoa vigia os filhotes e rosna para quem chega perto deles. O macho tem juba e ruge para marcar território. Como os leões reais, ele passa boa parte do dia descansando: dorme à noite e tira uma sesta no calor do meio-dia.
+Um predador das savanas que vive em bandos e segue os hábitos dos leões de verdade. As leoas defendem o bando: quem fere um leão, seja macho, leoa ou filhote, enfrenta o próprio leão e todas as leoas por perto. Quem caça são as leoas, sempre juntas, e a presa é dividida com o bando inteiro. A leoa vigia os filhotes e rosna para quem chega perto deles. O macho tem juba e ruge para marcar território. Como os leões reais, ele passa boa parte do dia descansando: dorme à noite e tira uma sesta no calor do meio-dia.
 
 ## Arquivos
 
@@ -85,7 +85,7 @@ O bando são os outros leões a até **20 blocos** (`PRIDE_RANGE`). Não existe 
 
 | Situação | O que acontece | Como leões reais fazem |
 |---|---|---|
-| Um leão é ferido (macho, leoa ou filhote) | **Todos os adultos** do bando, machos e leoas, atacam o agressor (`defendPride`), mesmo os que estavam dormindo. Filhotes não lutam: fogem, se forem eles os feridos | As leoas defendem o bando e os filhotes; o macho enfrenta invasores |
+| Um leão é ferido (macho, leoa ou filhote) | O próprio leão revida e **todas as leoas adultas** do bando atacam o agressor (`defendPride`), mesmo as que estavam dormindo. Os outros machos não entram na briga. Filhotes não lutam: fogem, se forem eles os feridos | As leoas, que vivem juntas a vida toda, defendem o bando e os filhotes |
 | Uma leoa começa a caçar | As outras **leoas com fome** do bando se juntam e perseguem a mesma presa. Os machos não caçam | Quem caça são as leoas, em grupo, cercando a presa |
 | Uma presa morre na mordida de um leão | **O bando inteiro come** (machos, leoas e filhotes): todos ficam saciados por 5 minutos (`FedTicks`) e param qualquer caçada em andamento | A presa é dividida com o bando |
 | Um jogador chega a até 7 blocos de um filhote | Uma leoa a até 10 blocos do filhote **olha para ele e rosna** (no máximo a cada 3 s) | Leoas protegem os filhotes com ameaças antes de atacar |
@@ -122,7 +122,7 @@ Usa o sistema global de [genética](../projeto/genetica.md):
 | Comida (tag `mobmod:lion_food`) | Carne crua: bife, costeleta de porco, carneiro, frango e coelho |
 | Quem pode acasalar | Somente macho + fêmea |
 | Love mode, cooldown e XP | Iguais aos animais vanilla |
-| Filhote | Sexo 50/50 e variante herdada de um dos pais (1% de mutação para cada variante rara) |
+| Filhote | Sexo 50/50 e variante herdada de um dos pais (1% de mutação para cada variante, inclusive a juba preta) |
 | Crescimento | Igual aos animais vanilla. A comida acelera o crescimento do filhote |
 
 A mesma comida atrai o leão (`TemptGoal`) e é usada em `isFood`. Dar comida a um leão **não** o deixa saciado: só uma presa abatida faz isso.
@@ -148,9 +148,11 @@ Usa o sistema global de [regeneração](../projeto/regeneracao.md):
 
 | Variante | Chance no spawn | Textura | Visual |
 |---|---|---|---|
-| Normal | 98% | `lion.png` | Pelo fulvo, focinho, garganta e barriga creme, juba marrom, olhos âmbar |
-| Albino | 1% | `lion_albino.png` | Leão-branco: pelo branco-creme, juba creme, nariz, boca e almofadas rosados, olhos vermelhos |
-| Melânico | 1% | `lion_melanistic.png` | Pelo marrom quase preto e juba preta; focinho e barriga só um pouco mais claros |
+| Normal | 79% | `lion.png` | Pelo fulvo, focinho, garganta e barriga creme, juba marrom, olhos âmbar |
+| Albino | 1% | `lion_albino.png` | Leão-branco: pelo branco-creme, juba creme, nariz, boca e almofadas rosados, olhos azul-claros |
+| Melânico | **20%** | `lion_melanistic.png` | O leão de juba preta: igual ao normal, com a juba, a gola e o tufo da cauda quase pretos. Só os machos adultos mostram a diferença; leoas e filhotes melânicos são iguais aos normais, mas passam a juba preta para os filhotes |
+
+A juba preta é comum na natureza, então o leão sobrescreve `melanisticChance()` (de `ModCreature`) com `Lion.MELANISTIC_CHANCE` (20%) no spawn natural. O albino continua raro (1%).
 
 Sexo e variante são salvos no NBT (`Sex`, `SkinVariant`) e aparecem na barra de informações acima do leão (nome, variante rara, sexo e vida), a até 16 blocos.
 
@@ -301,8 +303,8 @@ E por testes do leão:
 
 | Teste | O que verifica |
 |---|---|
-| `lionessesDefendTheMaleOfThePride` | Ferir o macho faz as duas leoas atacarem o agressor |
-| `lionsDefendTheirCubs` | Ferir um filhote faz o macho e a leoa atacarem o agressor |
+| `lionessesDefendTheMaleOfThePride` | Ferir o macho faz as duas leoas atacarem o agressor, e o outro macho não |
+| `lionessesDefendTheCubs` | Ferir um filhote faz a leoa atacar o agressor, e o macho não |
 | `lionessesHuntTogetherAndMalesDoNot` | O macho não tem fome de caça; quando uma leoa ataca uma ovelha, a outra se junta e o macho não |
 | `thePrideSharesTheKill` | Quando a leoa mata a ovelha, ela e o macho ficam saciados e ela para de caçar |
 

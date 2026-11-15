@@ -66,6 +66,14 @@ public interface ModCreature extends GeneticMob {
         return 0.15;
     }
 
+    /**
+     * Chance of the melanistic variant on a natural spawn. Rare by default ({@link SkinVariant#NATURAL_CHANCE}); an
+     * animal whose dark form is common in the wild raises it (the black-maned lion).
+     */
+    default float melanisticChance() {
+        return SkinVariant.NATURAL_CHANCE;
+    }
+
     /*==================*/
     /*   REGENERATION   */
     /*==================*/

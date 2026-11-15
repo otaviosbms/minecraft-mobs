@@ -121,14 +121,14 @@ public class LionTexture extends MobTexture {
                 palette("", new Ramp(0xa47c47, 0xc9a46a, 0xe4c892), new Ramp(0xcdb07c, 0xe6cf9c, 0xf8ecca),
                         new Ramp(0x4e2f12, 0x86572a, 0xc0904f), 0x3b2418, 0x1a0f08, 0xc68f2c, 0xf4efe4,
                         new Ramp(0x24140a, 0x3e2412, 0x5c3a1c), 0x5a2024, 0xefe6d2, 0x2e1c12, new Ramp(0x5e3b1e, 0x7a5030, 0x9a6c46)),
-                // White lion: cream-white fur, a creamier mane, pink nose, mouth and pads and red eyes
+                // White lion: cream-white fur, a creamier mane, pink nose, mouth and pads and pale blue eyes
                 palette("_albino", new Ramp(0xd9cfbe, 0xf0e8da, 0xfcf8f0), new Ramp(0xe6ddcc, 0xf8f2e6, 0xfffdf8),
-                        new Ramp(0xc4b090, 0xe2d4bc, 0xf6eee0), 0xd49a98, 0x9c2a34, 0xd84a56, 0xffe8ea,
+                        new Ramp(0xc4b090, 0xe2d4bc, 0xf6eee0), 0xd49a98, 0x3a3230, 0x8fb4c8, 0xffffff,
                         new Ramp(0xbca88a, 0xd6c6aa, 0xe8dcc6), 0xc8707a, 0xfffaf2, 0xd8a4a0, new Ramp(0xd8aea8, 0xe8c4be, 0xf4dad6)),
-                // Near-black brown fur with a black mane; the muzzle and belly barely lighter
-                palette("_melanistic", new Ramp(0x21180f, 0x3a2c20, 0x574332), new Ramp(0x3a2c22, 0x55443a, 0x6e5a4c),
-                        new Ramp(0x060403, 0x130c08, 0x2a1d14), 0x0a0606, 0x050303, 0x8a6a2a, 0xa8a29a,
-                        new Ramp(0x040302, 0x0a0705, 0x15100c), 0x1e0a0c, 0xa8a090, 0x0a0706, new Ramp(0x120c08, 0x1e1510, 0x2c2018))
+                // Black-maned lion: the normal tawny lion, with a mane and a tuft close to black (only males show it)
+                palette("_melanistic", new Ramp(0xa47c47, 0xc9a46a, 0xe4c892), new Ramp(0xcdb07c, 0xe6cf9c, 0xf8ecca),
+                        new Ramp(0x0e0906, 0x22160e, 0x4a3420), 0x3b2418, 0x1a0f08, 0xc68f2c, 0xf4efe4,
+                        new Ramp(0x0a0604, 0x150d08, 0x2a1c12), 0x5a2024, 0xefe6d2, 0x2e1c12, new Ramp(0x5e3b1e, 0x7a5030, 0x9a6c46))
         );
     }
 
@@ -360,11 +360,6 @@ public class LionTexture extends MobTexture {
         }
         int back = frontAtLeft ? x0 + 6 : x0 + d - 7;
         this.fillShade(back, y + h - 7, 1, 6, -0.25);
-        // The corner of the eye shows a little from the side, under a darker brow
-        int eye = frontAtLeft ? x0 : x0 + d - 1;
-        this.fillShade(eye, y + 3, 1, 1, -0.2);
-        this.fill(eye, y + 4, 1, 1, IRIS);
-        this.fill(eye, y + 5, 1, 1, EYE);
     }
 
     /**

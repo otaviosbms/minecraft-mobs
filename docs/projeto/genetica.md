@@ -27,7 +27,9 @@ O filhote é criado no `getBreedOffspring` de cada animal (o do `ModAnimal` ou o
 |---|---|---|
 | Normal | 98% | `<mob>.png` |
 | Albino | 1% | `<mob>_albino.png` |
-| Melânico | 1% | `<mob>_melanistic.png` |
+| Melânico | 1% (ajustável por mob) | `<mob>_melanistic.png` |
+
+Um animal cuja forma escura é comum na natureza sobrescreve `melanisticChance()` (de `ModCreature`), que vale só para o spawn natural: o [leão](../mobs/leao.md) usa 20%, para a variante de juba preta. A mutação no nascimento continua em 1%.
 
 **Herança:** o filhote pega a variante do pai ou da mãe (exceto o [sapo](../mobs/sapo.md), que nasce de ovas e sorteia a variante ao crescer). Além disso, todo filhote tem 1% de chance de nascer albino e 1% de nascer melânico, independente dos pais (mutação). Então dois albinos sempre têm filhotes raros, e dois normais raramente têm um.
 
