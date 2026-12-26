@@ -3,6 +3,7 @@ package com.otavi.mobmod;
 import com.otavi.mobmod.core.ModEntityTypes;
 import com.otavi.mobmod.core.ModItems;
 import com.otavi.mobmod.core.ModMobs;
+import com.otavi.mobmod.taming.ModTaming;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 
@@ -14,6 +15,7 @@ public class MobMod implements ModInitializer {
         ModEntityTypes.init();
         ModItems.init();
         ModMobs.init();
+        ModTaming.init();
     }
 
     public static Identifier id(String path) {

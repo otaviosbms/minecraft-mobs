@@ -43,10 +43,34 @@ loom {
     }
 }
 
+// The game test world is kept between runs, and so is its clock: after a few runs the tests would start at night, with
+// every animal trying to sleep. A fresh world starts every run in the morning.
+tasks.named("runGameTestServer") {
+    def world = layout.buildDirectory.dir("gametest/world")
+    doFirst {
+        world.get().asFile.deleteDir()
+    }
+}
+
 fabricApi {
     // runDatagen writes lang, loot tables, tags and item models to src/main/generated (committed, added to resources)
     configureDataGeneration {
         client = true
+    }
+}
+
+// Draws the picture of a mob's variants for its doc page from the real model, with the script
+// tools/render/<Mob>Render.java (see tools/render/MobRender.java): ./gradlew renderMob -Pmob=Kangaroo
+tasks.register("renderMob", Exec) {
+    group = "documentation"
+    dependsOn "classes", "clientClasses"
+    def launcher = javaToolchains.launcherFor(java.toolchain)
+    doFirst {
+        if (!project.hasProperty("mob")) {
+            throw new GradleException("Pass the mob: ./gradlew renderMob -Pmob=Kangaroo")
+        }
+        commandLine launcher.get().executablePath.asFile, "-Djava.awt.headless=true",
+                "-cp", sourceSets.client.runtimeClasspath.asPath, "tools/render/${project.property("mob")}Render.java"
     }
 }
 

@@ -25,6 +25,7 @@ Filhotes também regeneram. Um filhote ferido que recebe comida é curado em vez
 | [Suricato](../mobs/suricato.md) | 10 | 0,083 por segundo | 2 min | 1 (meio coração) |
 | [Leão-marinho](../mobs/leao-marinho.md) | 30 | 0,25 por segundo | 2 min | 3 (1,5 coração) |
 | [Leão](../mobs/leao.md) | 30 | 0,25 por segundo | 2 min | 3 (1,5 coração) |
+| [Canguru](../mobs/canguru.md) | 20 | 0,17 por segundo | 2 min | 2 (1 coração) |
 | [Camelo](../mobs/camelo.md) (vanilla) | 32 | 0,27 por segundo | 2 min | 3,2 (pouco mais de 1,5 coração) |
 | [Tatu](../mobs/tatu.md) (vanilla) | 12 | 0,1 por segundo | 2 min | 1,2 (pouco mais de meio coração) |
 | [Raposa](../mobs/raposa.md) (vanilla) | 10 | 0,083 por segundo | 2 min | 1 (meio coração) |

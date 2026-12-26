@@ -20,7 +20,8 @@
       "com.otavi.mobmod.client.datagen.MobModDataGenerator"
     ],
     "fabric-gametest": [
-      "com.otavi.mobmod.gametest.MobGameTests"
+      "com.otavi.mobmod.gametest.MobGameTests",
+      "com.otavi.mobmod.gametest.AmuletGameTests"
     ]
   },
   "accessWidener": "mobmod.accesswidener",

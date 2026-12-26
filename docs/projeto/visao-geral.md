@@ -1,6 +1,6 @@
 # Visão geral do projeto
 
-Mod de mobs para Minecraft **26.3** usando **Fabric** (Loom `1.18-SNAPSHOT`, Fabric Loader `0.19.5`, Fabric API `0.161.0+26.3`), **Java 25**, mapeamentos Mojang. Hoje o mod adiciona cinco mobs, cada um com ovo de spawn: o **Elefante** (`mobmod:elephant`), o **Chimpanzé** (`mobmod:chimpanzee`), o **Suricato** (`mobmod:meerkat`) o **Leão-marinho** (`mobmod:sea_lion`) e o **Leão** (`mobmod:lion`), e adapta animais do jogo às mesmas regras: o **Camelo** (`minecraft:camel`), o **Tatu** (`minecraft:armadillo`), a **Raposa** (`minecraft:fox`) e o **Sapo** (`minecraft:frog`). Veja [animais-vanilla.md](animais-vanilla.md). As fichas completas estão em [docs/mobs](../mobs/README.md). Todos os animais têm sexo, variantes de pele (normal, albino, melânico) e uma barra de informações.
+Mod de mobs para Minecraft **26.3** usando **Fabric** (Loom `1.18-SNAPSHOT`, Fabric Loader `0.19.5`, Fabric API `0.161.0+26.3`), **Java 25**, mapeamentos Mojang. Hoje o mod adiciona seis mobs, cada um com ovo de spawn: o **Elefante** (`mobmod:elephant`), o **Chimpanzé** (`mobmod:chimpanzee`), o **Suricato** (`mobmod:meerkat`), o **Leão-marinho** (`mobmod:sea_lion`), o **Leão** (`mobmod:lion`) e o **Canguru** (`mobmod:kangaroo`), e adapta animais do jogo às mesmas regras: o **Camelo** (`minecraft:camel`), o **Tatu** (`minecraft:armadillo`), a **Raposa** (`minecraft:fox`) e o **Sapo** (`minecraft:frog`). Veja [animais-vanilla.md](animais-vanilla.md). As fichas completas estão em [docs/mobs](../mobs/README.md). Todos os animais têm sexo, variantes de pele (normal, albino, melânico) e uma barra de informações.
 
 A arquitetura foi pensada para **dezenas de mobs**: cada mob vive no seu próprio pacote e é declarado uma única vez numa `MobDefinition`; o resto (registro, spawn, aba criativa, traduções, loot, tags, modelos de item e testes) é derivado dessa definição. Para o passo a passo, veja [como-adicionar-um-mob.md](como-adicionar-um-mob.md).
 
@@ -23,6 +23,7 @@ minecraft-mobs/
 │       ├── java/           Código só do cliente (renderers, modelos, datagen)
 │       └── resources/      Texturas (únicos assets escritos à mão)
 ├── tools/textures/         Geradores das texturas (MobTexture + um gerador por mob)
+├── tools/render/           Imagens das fichas (MobRender + um script por mob)
 ├── build/                  GERADO – classes, libs/mobmod-<versão>.jar, gametest
 └── .gradle/                GERADO – cache do Gradle/Loom
 ```
@@ -112,6 +113,7 @@ As texturas são geradas por código em `tools/textures/`, todas no mesmo estilo
 | `MeerkatTexture.java` | Suricato (128×128, modelo detalhado) e o ovo dele, desenhado como mapa de pixels |
 | `SeaLionTexture.java` | Leão-marinho (256×256, modelo detalhado) e o ovo dele, desenhado como mapa de pixels |
 | `LionTexture.java` | Leão (256×256, modelo em detalhe dobrado, juba em mechas) e o ovo dele, desenhado como mapa de pixels |
+| `KangarooTexture.java` | Canguru (128×128, modelo em detalhe dobrado) e o ovo dele, desenhado como mapa de pixels |
 | `FecesTexture.java` | Item fezes (16×16) |
 
 Cada gerador documenta no topo o layout UV do modelo e grava `<mob>.png`, `<mob>_albino.png` e `<mob>_melanistic.png` com o mesmo desenho e paletas diferentes. Rode da raiz do projeto, passando a pasta de texturas:
@@ -121,3 +123,13 @@ java tools/textures/ChimpanzeeTexture.java src/client/resources/assets/mobmod/te
 ```
 
 Qualquer PNG pode ser trocado por arte feita à mão (ex.: Blockbench), desde que mantenha o layout UV.
+
+## Imagens das fichas (`tools/render/`)
+
+A imagem de variantes no topo de cada ficha (`docs/imagens/<nome>-variantes.png`) é desenhada a partir do **modelo e das texturas reais** do mod, sem abrir o jogo. `MobRender.java` é um rasterizador simples (perspectiva, z-buffer, textura e a iluminação de entidades do jogo) que monta o mesmo formato para todos: fundo branco, chão em grade e um quadro por pose com o nome embaixo, na mesma escala. Cada mob tem um script `<Mob>Render.java` que lista os quadros (fêmea, macho, poses do comportamento próprio, filhote, albino e melânico) e posa o modelo pelo próprio `setupAnim`. Rode:
+
+```bash
+./gradlew renderMob -Pmob=Kangaroo
+```
+
+A task `renderMob` compila o mod e roda o script com o jogo no classpath.

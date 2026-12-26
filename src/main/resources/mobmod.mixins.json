@@ -12,6 +12,8 @@
     "CamelRandomSittingMixin",
     "FoxMixin",
     "FrogMixin",
+    "MobFollowMixin",
+    "SquidAccessor",
     "TadpoleMixin"
   ],
   "injectors": {

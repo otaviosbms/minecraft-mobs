@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "D": "minecraft:diamond",
+    "G": "minecraft:gold_block",
+    "H": "minecraft:heart_of_the_sea",
+    "T": "minecraft:totem_of_undying"
+  },
+  "pattern": [
+    "GHG",
+    "ATA",
+    "GDG"
+  ],
+  "result": {
+    "id": "mobmod:taming_amulet"
+  }
+}

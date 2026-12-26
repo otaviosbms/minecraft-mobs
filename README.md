@@ -23,6 +23,7 @@ Clique no nome para ver a ficha completa.
 | [Suricato](docs/mobs/suricato.md) | Desertos | Vigia em pé e se esconde na toca |
 | [Leão-marinho](docs/mobs/leao-marinho.md) | Praias | Mergulha e bate palmas |
 | [Leão](docs/mobs/leao.md) | Savanas | Leoas defendem o bando e caçam juntas, macho de juba ruge |
+| [Canguru](docs/mobs/canguru.md) | Savanas | Anda aos pulos, fica em pé para vigiar e o macho chuta quem ataca o grupo |
 
 ### Do jogo, adaptados
 

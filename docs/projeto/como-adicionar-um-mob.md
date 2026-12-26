@@ -85,4 +85,8 @@ Commite também os arquivos gerados em `src/main/generated`.
 
 ## 6. Documentar
 
-Copie [`docs/mobs/_modelo.md`](../mobs/_modelo.md) para `docs/mobs/<nome>.md`, preencha com os valores reais e adicione uma linha no [índice dos mobs](../mobs/README.md).
+Toda ficha segue o mesmo padrão, com as mesmas seções na mesma ordem (veja [leao.md](../mobs/leao.md) e [canguru.md](../mobs/canguru.md)):
+
+1. Copie [`docs/mobs/_modelo.md`](../mobs/_modelo.md) para `docs/mobs/<nome>.md` e preencha **todas** as seções com os valores reais do código. O bloco de instruções no topo do modelo traz o checklist completo.
+2. Gere a imagem das variantes: crie `tools/render/ZebraRender.java` copiando `KangarooRender.java` (quadros: fêmea, macho, as poses do comportamento próprio, filhote, albino e melânico) e rode `./gradlew renderMob -Pmob=Zebra`. Ela é gravada em `docs/imagens/<nome>-variantes.png` e aparece no topo da ficha. Confira a imagem: é a primeira vez que o modelo é visto fora do código.
+3. Adicione o mob no [README](../../README.md), no [índice dos mobs](../mobs/README.md), nas tabelas de [regeneração](regeneracao.md) e de [sono](sono.md) (pose e pálpebras), em [genética](genetica.md) se mudar o tamanho do macho ou as variantes, e o gerador de texturas na tabela de [visão geral](visao-geral.md).

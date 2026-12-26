@@ -15,5 +15,7 @@ public class MobModDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(ModEntityLootProvider::new);
         pack.addProvider(ModItemTagProvider::new);
         pack.addProvider(ModModelProvider::new);
+        pack.addProvider(ModEntityTagProvider::new);
+        pack.addProvider(ModRecipeProvider::new);
     }
 }

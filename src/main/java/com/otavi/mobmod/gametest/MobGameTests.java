@@ -6,6 +6,8 @@ import com.otavi.mobmod.entity.genetics.Sex;
 import com.otavi.mobmod.entity.genetics.SkinVariant;
 import com.otavi.mobmod.entity.traits.ModCreature;
 import com.otavi.mobmod.mob.chimpanzee.ChimpanzeeMob;
+import com.otavi.mobmod.mob.kangaroo.Kangaroo;
+import com.otavi.mobmod.mob.kangaroo.KangarooMob;
 import com.otavi.mobmod.mob.lion.Lion;
 import com.otavi.mobmod.mob.lion.LionMob;
 import com.otavi.mobmod.mob.meerkat.Meerkat;
@@ -199,30 +201,37 @@ public class MobGameTests {
         helper.succeed();
     }
 
-    @GameTest(maxTicks = 100)
+    @GameTest(maxTicks = 400)
     public void everyAnimalSleepsAndWakesUpWhenHurt(GameTestHelper helper) {
         // Sand, so the meerkat sleeps in its burrow
         sandFloor(helper);
-        var animals = new ArrayList<Animal>();
-        for (var type : ModMobs.allAnimalTypes()) {
-            if (helper.spawn(type, new BlockPos(2, 1, 2)) instanceof Animal animal) {
-                animals.add(animal);
-            }
+        sleepInTurn(helper, ModMobs.allAnimalTypes(), 0);
+    }
+
+    /**
+     * One animal at a time: spawned together they shove each other off the sand, and the fall wakes them up.
+     */
+    private static void sleepInTurn(GameTestHelper helper, List<EntityType<?>> types, int index) {
+        if (index == types.size()) {
+            helper.succeed();
+            return;
         }
+        if (!(helper.spawn(types.get(index), new BlockPos(2, 1, 2)) instanceof Animal animal)) {
+            sleepInTurn(helper, types, index + 1);
+            return;
+        }
+        var name = animal.getType().toShortString();
         helper.runAfterDelay(5, () -> {
-            for (var animal : animals) {
-                helper.assertTrue(creature(animal).fallAsleep(), animal.getType().toShortString() + " could not fall asleep");
-            }
+            helper.assertTrue(creature(animal).fallAsleep(), name + " could not fall asleep");
             // Long enough for the meerkat to dig in
             helper.runAfterDelay(Meerkat.DIG_LENGTH + 5, () -> {
-                for (var animal : animals) {
-                    helper.assertTrue(creature(animal).isAsleep(), animal.getType().toShortString() + " is not asleep");
-                    // An animal hidden in its burrow cannot be hurt, so it sleeps on
-                    if (animal.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 1.0F)) {
-                        helper.assertFalse(creature(animal).isAsleep(), animal.getType().toShortString() + " kept sleeping after being hurt");
-                    }
+                helper.assertTrue(creature(animal).isAsleep(), name + " is not asleep");
+                // An animal hidden in its burrow cannot be hurt, so it sleeps on
+                if (animal.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 1.0F)) {
+                    helper.assertFalse(creature(animal).isAsleep(), name + " kept sleeping after being hurt");
                 }
-                helper.succeed();
+                animal.discard();
+                sleepInTurn(helper, types, index + 1);
             });
         });
     }
@@ -705,6 +714,56 @@ public class MobGameTests {
         helper.assertTrue(lioness.isFed() && male.isFed(), "the pride did not eat the kill");
         helper.assertFalse(lioness.isHungry(), "a fed lioness should not hunt");
         helper.succeed();
+    }
+
+    /*==============*/
+    /*   KANGAROO   */
+    /*==============*/
+
+    @GameTest
+    public void kangarooMalesDefendTheMobAndFemalesDoNotFight(GameTestHelper helper) {
+        var female = kangaroo(helper, Sex.FEMALE, 1);
+        var male = kangaroo(helper, Sex.MALE, 3);
+        var otherFemale = kangaroo(helper, Sex.FEMALE, 4);
+        var attacker = helper.spawn(EntityTypes.PIG, new BlockPos(6, 0, 6));
+        // Not on the tick it spawns: the game ignores damage taken on tick 0 when picking who to fight back
+        helper.runAfterDelay(5, () -> {
+            female.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(attacker), 1.0F);
+            helper.succeedWhen(() -> {
+                helper.assertTrue(male.getTarget() == attacker, "the male did not defend the female");
+                helper.assertTrue(female.getTarget() == null && otherFemale.getTarget() == null, "females should flee, not fight");
+            });
+        });
+    }
+
+    @GameTest(maxTicks = 100)
+    public void kangarooStandsUpToKeepWatch(GameTestHelper helper) {
+        var kangaroo = kangaroo(helper, Sex.FEMALE, 1);
+        kangaroo.requestWatch();
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(kangaroo.isStanding(), "kangaroo should be standing up on watch");
+            helper.assertTrue(kangaroo.getStandAmount(1.0F) == 1.0F, "kangaroo should be fully up after a second");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 100)
+    public void kangarooHopsWhenItMoves(GameTestHelper helper) {
+        var kangaroo = kangaroo(helper, Sex.FEMALE, 1);
+        var target = helper.absoluteVec(new Vec3(1.5, 0.0, 6.5));
+        helper.succeedWhen(() -> {
+            // Kept on its way, in case another goal (a stroll, a watch) takes over the navigation
+            if (!kangaroo.getNavigation().isInProgress()) {
+                kangaroo.getNavigation().moveTo(target.x, target.y, target.z, 1.0);
+            }
+            helper.assertTrue(kangaroo.tickCount > 5 && !kangaroo.onGround(), "kangaroo did not hop");
+        });
+    }
+
+    private static Kangaroo kangaroo(GameTestHelper helper, Sex sex, int x) {
+        var kangaroo = helper.spawn(KangarooMob.TYPE, new BlockPos(x, 0, 1));
+        kangaroo.setSex(sex);
+        return kangaroo;
     }
 
     private static Lion lion(GameTestHelper helper, Sex sex, int x) {
