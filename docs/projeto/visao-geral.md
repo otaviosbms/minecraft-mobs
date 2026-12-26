@@ -83,7 +83,7 @@ Não edite nada dentro de `src/main/generated` à mão: será sobrescrito.
 Tudo roda pelo Gradle Wrapper (a primeira execução baixa Gradle 9.8.1, Minecraft e dependências; precisa de JDK 25):
 
 ```bash
-./gradlew build               # compila e gera build/libs/mobmod-0.1.0.jar
+./gradlew build               # compila e gera build/libs/mobmod-1.0.0.jar
 ./gradlew runDatagen          # regenera src/main/generated
 ./gradlew runClient           # abre o Minecraft com o mod (pasta run/)
 ./gradlew runServer           # servidor de desenvolvimento

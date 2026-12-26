@@ -8,7 +8,7 @@ Mod de mobs para Minecraft feito com **Fabric**. Adiciona animais novos e adapta
 | Fabric Loader | ≥ 0.20.1 |
 | Fabric API | 0.170.1+26.4.1 |
 | Java | 25 |
-| Versão do mod | 0.1.0 |
+| Versão do mod | 1.0.0 |
 
 ## Animais
 
@@ -46,14 +46,14 @@ Clique no nome para ver a ficha completa.
 
 1. Instale o [Fabric Loader](https://fabricmc.net/use/) para o Minecraft 26.4.1.
 2. Coloque o [Fabric API](https://modrinth.com/mod/fabric-api) na pasta `mods`.
-3. Coloque o `mobmod-0.1.0.jar` na pasta `mods`.
+3. Coloque o `mobmod-1.0.0.jar` na pasta `mods`.
 
 ## Desenvolvimento
 
 Requer **JDK 25**.
 
 ```bash
-./gradlew build               # compila e gera build/libs/mobmod-0.1.0.jar
+./gradlew build               # compila e gera build/libs/mobmod-1.0.0.jar
 ./gradlew runClient           # abre o Minecraft com o mod
 ./gradlew runGameTestServer   # roda os testes automáticos
 ```
