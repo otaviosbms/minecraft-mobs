@@ -59,8 +59,8 @@ public abstract class ModMobRenderer<T extends Mob, S extends LivingEntityRender
         traits.skinVariant = creature.getSkinVariant();
         traits.health = mob.getHealth();
         traits.maxHealth = mob.getMaxHealth();
-        traits.displayName = mob.getDisplayName();
-        traits.showInfoBar = MobInfoBar.shouldShow(state);
+        traits.customName = mob.getCustomName();
+        traits.showInfoBar = MobInfoBar.shouldShow(mob, state);
 
         traits.sleepAmount = creature.getSleepAmount(partialTick);
         if (traits.sleepAmount > 0.0F) {

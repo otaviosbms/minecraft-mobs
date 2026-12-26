@@ -4,6 +4,8 @@
   "package": "com.otavi.mobmod.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "EntityRenderStateMixin",
+    "EntityRendererMixin",
     "EntityRenderersMixin"
   ],
   "injectors": {

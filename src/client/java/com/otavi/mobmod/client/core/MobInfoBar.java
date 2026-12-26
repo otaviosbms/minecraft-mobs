@@ -2,17 +2,18 @@ package com.otavi.mobmod.client.core;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.otavi.mobmod.entity.genetics.Sex;
-import com.otavi.mobmod.entity.genetics.SkinVariant;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 /**
- * Floating panel above a mob, like Mo'Creatures: name, sex symbol and a health bar, plus a "z Z z" while it sleeps.
+ * Floating panel above a mob, like Mo'Creatures: the given name and the sex symbol over a health bar, plus a "z Z z" while it sleeps.
  * Drawn with the vanilla name tag pipeline, two lines stacked on top of each other.
  */
 public final class MobInfoBar {
@@ -35,8 +36,13 @@ public final class MobInfoBar {
     private MobInfoBar() {
     }
 
-    static boolean shouldShow(LivingEntityRenderState state) {
-        return !state.isInvisible && state.distanceToCameraSq < MAX_DISTANCE * MAX_DISTANCE;
+    /**
+     * Close enough and visible. Not over the animal the player is riding, where it would be in the way.
+     */
+    static boolean shouldShow(Entity mob, LivingEntityRenderState state) {
+        var player = Minecraft.getInstance().player;
+        return !state.isInvisible && state.distanceToCameraSq < MAX_DISTANCE * MAX_DISTANCE
+                && (player == null || player.getVehicle() != mob);
     }
 
     static void submit(LivingEntityRenderState state, MobTraitsRenderData traits, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
@@ -47,8 +53,11 @@ public final class MobInfoBar {
 
         poseStack.pushPose();
         collector.submitNameTag(poseStack, attachment, 0, healthBar(traits.health, traits.maxHealth), seeThrough, state.lightCoords, camera);
-        poseStack.translate(0.0F, LINE_HEIGHT, 0.0F);
-        collector.submitNameTag(poseStack, attachment, 0, title(traits), seeThrough, state.lightCoords, camera);
+        var title = title(traits);
+        if (title != null) {
+            poseStack.translate(0.0F, LINE_HEIGHT, 0.0F);
+            collector.submitNameTag(poseStack, attachment, 0, title, seeThrough, state.lightCoords, camera);
+        }
         if (traits.sleepAmount >= 1.0F) {
             poseStack.translate(0.0F, LINE_HEIGHT, 0.0F);
             collector.submitNameTag(poseStack, attachment, 0, snore(state.ageInTicks), seeThrough, state.lightCoords, camera);
@@ -64,13 +73,17 @@ public final class MobInfoBar {
         return Component.literal("z Z z".substring(0, letters * 2 - 1)).withColor(SLEEP_COLOR);
     }
 
+    /**
+     * The line above the health bar: the name the player gave, if any, and the sex, if the animal has one.
+     */
+    @Nullable
     private static Component title(MobTraitsRenderData traits) {
-        MutableComponent title = traits.displayName.copy();
-        if (traits.skinVariant != SkinVariant.NORMAL) {
-            title.append(" (").append(Component.translatable(traits.skinVariant.translationKey())).append(")");
+        if (traits.sex == null) {
+            return traits.customName;
         }
         boolean male = traits.sex == Sex.MALE;
-        return title.append(" ").append(Component.literal(male ? "♂" : "♀").withColor(male ? MALE_COLOR : FEMALE_COLOR));
+        var symbol = Component.literal(male ? "♂" : "♀").withColor(male ? MALE_COLOR : FEMALE_COLOR);
+        return traits.customName == null ? symbol : traits.customName.copy().append(" ").append(symbol);
     }
 
     private static Component healthBar(float health, float maxHealth) {

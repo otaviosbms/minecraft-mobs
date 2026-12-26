@@ -46,11 +46,13 @@ O `finalizeSpawn` sorteia de novo quando o mob nasce por comando. Se o valor nã
 
 ## Barra de informações (estilo Mo'Creatures)
 
-`MobInfoBar` desenha acima de cada mob do mod, a até 16 blocos:
-- linha de cima: nome (ou o nome dado com nametag), a variante entre parênteses se for rara, e ♂ azul ou ♀ rosa;
+`MobInfoBar` desenha acima de cada animal, a até 16 blocos:
+- linha de cima: ♂ azul ou ♀ rosa, precedido do nome **só se o jogador deu um** (na tela do [amuleto](amuleto.md) ou com nametag). O nome da espécie e a variante não aparecem;
 - linha de baixo: barra de vida com 20 segmentos, verde acima de 50%, amarela até 25% e vermelha abaixo disso.
 
-Ela substitui o nametag vanilla nesses mobs e usa o mesmo pipeline de renderização.
+Ela substitui o nametag vanilla e usa o mesmo pipeline de renderização. Não aparece sobre o animal que o jogador está montando.
+
+Os animais do jogo que o mod não adapta (vaca, porco, lobo, peixes...) também ganham a barra, pelo `VanillaInfoBar`. Eles não têm sexo, então só há a barra e, se houver, o nome.
 
 ## Mobs que não são animais
 
