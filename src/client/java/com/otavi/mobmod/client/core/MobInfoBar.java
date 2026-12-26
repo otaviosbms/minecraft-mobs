@@ -74,7 +74,7 @@ public final class MobInfoBar {
     }
 
     private static Component healthBar(float health, float maxHealth) {
-        float ratio = maxHealth > 0.0F ? Mth.clamp(health / maxHealth, 0.0F, 1.0F) : 0.0F;
+        float ratio = maxHealth > 0.0F ? Math.clamp(health / maxHealth, 0.0F, 1.0F) : 0.0F;
         int filled = Mth.ceil(ratio * HEALTH_SEGMENTS);
         int color = ratio > 0.5F ? 0x55FF55 : ratio > 0.25F ? 0xFFFF55 : 0xFF5555;
         return Component.literal("|".repeat(filled)).withColor(color)

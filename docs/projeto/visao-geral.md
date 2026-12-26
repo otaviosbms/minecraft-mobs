@@ -1,6 +1,6 @@
 # Visão geral do projeto
 
-Mod de mobs para Minecraft **26.3** usando **Fabric** (Loom `1.18-SNAPSHOT`, Fabric Loader `0.19.5`, Fabric API `0.161.0+26.3`), **Java 25**, mapeamentos Mojang. Hoje o mod adiciona seis mobs, cada um com ovo de spawn: o **Elefante** (`mobmod:elephant`), o **Chimpanzé** (`mobmod:chimpanzee`), o **Suricato** (`mobmod:meerkat`), o **Leão-marinho** (`mobmod:sea_lion`), o **Leão** (`mobmod:lion`) e o **Canguru** (`mobmod:kangaroo`), e adapta animais do jogo às mesmas regras: o **Camelo** (`minecraft:camel`), o **Tatu** (`minecraft:armadillo`), a **Raposa** (`minecraft:fox`) e o **Sapo** (`minecraft:frog`). Veja [animais-vanilla.md](animais-vanilla.md). As fichas completas estão em [docs/mobs](../mobs/README.md). Todos os animais têm sexo, variantes de pele (normal, albino, melânico) e uma barra de informações.
+Mod de mobs para Minecraft **26.4.1** usando **Fabric** (Loom `1.19-SNAPSHOT`, Fabric Loader `0.20.1`, Fabric API `0.170.1+26.4.1`), **Java 25**, mapeamentos Mojang. Hoje o mod adiciona seis mobs, cada um com ovo de spawn: o **Elefante** (`mobmod:elephant`), o **Chimpanzé** (`mobmod:chimpanzee`), o **Suricato** (`mobmod:meerkat`), o **Leão-marinho** (`mobmod:sea_lion`), o **Leão** (`mobmod:lion`) e o **Canguru** (`mobmod:kangaroo`), e adapta animais do jogo às mesmas regras: o **Camelo** (`minecraft:camel`), o **Tatu** (`minecraft:armadillo`), a **Raposa** (`minecraft:fox`) e o **Sapo** (`minecraft:frog`). Veja [animais-vanilla.md](animais-vanilla.md). As fichas completas estão em [docs/mobs](../mobs/README.md). Todos os animais têm sexo, variantes de pele (normal, albino, melânico) e uma barra de informações.
 
 A arquitetura foi pensada para **dezenas de mobs**: cada mob vive no seu próprio pacote e é declarado uma única vez numa `MobDefinition`; o resto (registro, spawn, aba criativa, traduções, loot, tags, modelos de item e testes) é derivado dessa definição. Para o passo a passo, veja [como-adicionar-um-mob.md](como-adicionar-um-mob.md).
 
@@ -92,7 +92,7 @@ Tudo roda pelo Gradle Wrapper (a primeira execução baixa Gradle 9.8.1, Minecra
 
 Fluxo do build:
 
-1. Loom baixa e mapeia o Minecraft `26.3` (Mojang mappings) e aplica o access widener.
+1. Loom baixa e mapeia o Minecraft `26.4.1` (Mojang mappings) e aplica o access widener.
 2. `processResources` junta `src/main/resources` e `src/main/generated`, e expande `${version}` em `fabric.mod.json`.
 3. Compila `main` e `client` (UTF-8, `--release 25`); ambos entram no mesmo mod `mobmod`.
 4. O jar final sai em `build/libs/mobmod-<version>.jar`.

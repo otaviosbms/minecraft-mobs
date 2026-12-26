@@ -153,7 +153,7 @@ public class ElephantModel extends EntityModel<ElephantRenderState> {
 
         // Head follows where the elephant looks, within what a heavy neck allows
         this.head.xRot = state.xRot * Mth.DEG_TO_RAD * 0.5F;
-        this.head.yRot = Mth.clamp(state.yRot, -40.0F, 40.0F) * Mth.DEG_TO_RAD;
+        this.head.yRot = Math.clamp(state.yRot, -40.0F, 40.0F) * Mth.DEG_TO_RAD;
 
         // Heavy, slow steps: diagonal legs move together, with a smaller swing than for small animals
         float pos = state.walkAnimationPos;

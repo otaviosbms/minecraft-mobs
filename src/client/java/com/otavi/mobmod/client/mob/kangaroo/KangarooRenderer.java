@@ -3,7 +3,6 @@ package com.otavi.mobmod.client.mob.kangaroo;
 import com.otavi.mobmod.client.core.ModMobRenderer;
 import com.otavi.mobmod.mob.kangaroo.Kangaroo;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.util.Mth;
 
 /**
  * Textures come from {@link ModMobRenderer}: kangaroo.png, kangaroo_albino.png and kangaroo_melanistic.png.
@@ -36,7 +35,7 @@ public class KangarooRenderer extends ModMobRenderer<Kangaroo, KangarooRenderSta
         state.attackProgress = tick > 0 ? Math.max(0.0F, (tick - partialTick) / Kangaroo.ATTACK_ANIMATION_LENGTH) : 0.0F;
         state.standAmount = kangaroo.getStandAmount(partialTick);
         state.airAmount = kangaroo.getAirAmount(partialTick);
-        state.rise = Mth.clamp((float) (kangaroo.getY() - kangaroo.yo) / HOP_SPEED, -1.0F, 1.0F);
+        state.rise = Math.clamp((float) (kangaroo.getY() - kangaroo.yo) / HOP_SPEED, -1.0F, 1.0F);
     }
 
     /**

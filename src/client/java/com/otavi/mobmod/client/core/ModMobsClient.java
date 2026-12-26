@@ -1,5 +1,7 @@
 package com.otavi.mobmod.client.core;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import com.otavi.mobmod.MobMod;
 import com.otavi.mobmod.client.mob.armadillo.ArmadilloClient;
 import com.otavi.mobmod.client.mob.camel.CamelClient;
 import com.otavi.mobmod.client.mob.chimpanzee.ChimpanzeeClient;
@@ -14,6 +16,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -51,7 +54,12 @@ public final class ModMobsClient {
 
             @Override
             public <T extends Entity> void renderer(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
-                EntityRenderers.register(type, provider);
+                // The game already has a renderer for its own animals: the adapted ones replace it
+                if (BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals(MobMod.MOD_ID)) {
+                    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, type, provider);
+                } else {
+                    VanillaRendererOverrides.put(type, provider);
+                }
             }
         };
         ALL.forEach(mob -> mob.register(registrar));

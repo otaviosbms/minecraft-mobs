@@ -365,7 +365,7 @@ public class Meerkat extends ModAnimal {
                 this.digEffects(level, 3);
                 if (--this.burrowTicks <= 0) {
                     this.setBurrowState(BurrowState.HIDDEN);
-                    this.playSound(this.groundState().getSoundType().getBreakSound(), 0.6F, 1.2F);
+                    this.groundState().getSounds(level).breakSound().ifPresent(sound -> this.playSound(sound.value(), 0.6F, 1.2F));
                 }
             }
             case HIDDEN -> {
@@ -416,7 +416,7 @@ public class Meerkat extends ModAnimal {
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground), this.getX(), this.getY() + 0.1, this.getZ(),
                 count, this.getBbWidth() * 0.4, 0.05, this.getBbWidth() * 0.4, 0.1);
         if (count > 1 && this.tickCount % 4 == 0) {
-            this.playSound(ground.getSoundType().getHitSound(), 0.4F, 1.1F + this.random.nextFloat() * 0.3F);
+            ground.getSounds(level).hitSound().ifPresent(sound -> this.playSound(sound.value(), 0.4F, 1.1F + this.random.nextFloat() * 0.3F));
         }
     }
 

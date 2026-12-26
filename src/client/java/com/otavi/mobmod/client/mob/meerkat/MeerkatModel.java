@@ -193,7 +193,7 @@ public class MeerkatModel extends EntityModel<MeerkatRenderState> {
 
         // Head follows where the meerkat looks (the sentinel scans around with it)
         this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
-        this.head.yRot = Mth.clamp(state.yRot, -70.0F, 70.0F) * Mth.DEG_TO_RAD;
+        this.head.yRot = Math.clamp(state.yRot, -70.0F, 70.0F) * Mth.DEG_TO_RAD;
         this.head.xRot += Mth.sin(pos * 2.4F) * 0.05F * speed * fours;
 
         // Tail: on the ground behind when standing, held up a bit on all fours, always swaying a little

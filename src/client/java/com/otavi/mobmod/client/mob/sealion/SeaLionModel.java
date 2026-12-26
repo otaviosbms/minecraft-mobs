@@ -207,7 +207,7 @@ public class SeaLionModel extends EntityModel<SeaLionRenderState> {
         this.neck.xRot = blend(-this.chest.xRot, swim, 0.0F, sit, -this.chest.xRot, sleep, 0.0F);
         float lookPitch = (1.0F - swim) * awake * state.xRot * Mth.DEG_TO_RAD;
         this.head.xRot = lookPitch + clapShut * sit * 0.08F;
-        this.head.yRot = awake * Mth.clamp(state.yRot, -60.0F, 60.0F) * Mth.DEG_TO_RAD;
+        this.head.yRot = awake * Math.clamp(state.yRot, -60.0F, 60.0F) * Mth.DEG_TO_RAD;
         // Asleep, the chin rests on the ground
         this.head.y += sleep * 7.5F;
 

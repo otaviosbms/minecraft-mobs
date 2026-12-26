@@ -73,8 +73,8 @@ public class PetNameScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         int top = this.height / 2 - 70;
         graphics.centeredText(this.font, this.title, this.width / 2, top, WHITE);
         graphics.centeredText(this.font, Component.translatable(COLOR_LABEL), this.width / 2, top + 48, WHITE);

@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(AbstractHorse.class)
 public abstract class AbstractHorseMixin {
-    @WrapWithCondition(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/equine/AbstractHorse;heal(F)V"))
+    @WrapWithCondition(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/equine/AbstractHorse;healNaturally(F)V"))
     private boolean mobmod$onlyModRegeneration(AbstractHorse horse, float amount) {
         return ModCreature.of(horse) == null;
     }

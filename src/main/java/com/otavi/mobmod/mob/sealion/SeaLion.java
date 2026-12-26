@@ -3,6 +3,7 @@ package com.otavi.mobmod.mob.sealion;
 import com.otavi.mobmod.entity.genetics.ModAnimal;
 import com.otavi.mobmod.entity.goal.AdultMeleeAttackGoal;
 import com.otavi.mobmod.entity.goal.BabyPanicGoal;
+import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -21,7 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
@@ -212,7 +213,7 @@ public class SeaLion extends ModAnimal {
     /**
      * Under water the body pitch belongs to the swimming move control: looking around only turns the head.
      */
-    private static final class SeaLionLookControl extends LookControl {
+    private static final class SeaLionLookControl extends StandardLookControl {
         private static final float LEVEL_OUT_SPEED = 5.0F;
 
         private SeaLionLookControl(SeaLion seaLion) {
@@ -357,7 +358,7 @@ public class SeaLion extends ModAnimal {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return this.isUnderWater() ? null : SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value();
+        return this.isUnderWater() ? null : SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().map(Holder::value).orElse(null);
     }
 
     @Override

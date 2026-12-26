@@ -104,7 +104,7 @@ O sapo usa o `FrogSleep`. Como não tem pose própria para isso, o `FrogMixin` s
 | `ModAdultCamelModel` / `ModBabyCamelModel` | `client/mob/camel/` | Estendem os modelos vanilla: a malha do jogo (`AdultCamelModel.createBodyMesh()`, e a do filhote via access widener) com duas pálpebras a mais. As animações são as do jogo |
 | `VanillaVariantTextures` / `VanillaSkinSpec` | `client/core/` | Texturas das variantes geradas em tempo real a partir das texturas do jogo |
 
-O renderer vanilla é trocado pelo `EntityRenderers.register(EntityTypes.CAMEL, …)` do `Registrar` de sempre. O que o renderer reaproveita e que não é público fica aberto em `src/main/resources/mobmod.accesswidener`.
+O `Registrar` de sempre guarda o renderer do animal vanilla em `VanillaRendererOverrides`, e o `EntityRenderersMixin` o troca na criação dos renderers (o registro do jogo não aceita um segundo para o mesmo animal). O que o renderer reaproveita e que não é público fica aberto em `src/main/resources/mobmod.accesswidener`.
 
 ### Texturas geradas em tempo real
 
@@ -112,7 +112,7 @@ Nenhuma textura da Mojang é copiada para o repositório. A cada recarga de recu
 
 1. recolore: o normal mantém as cores do jogo, o albino vira creme claro com olhos vermelhos e o melânico vira marrom escuro. O sombreado original é mantido;
 2. pinta as pálpebras numa área livre da textura, com a cor do pelo ao lado dos olhos e um vinco um pouco mais escuro;
-3. registra como textura dinâmica em `mobmod:textures/entity/camel/camel<sufixo>.png`.
+3. envia à GPU e registra no gerenciador de texturas como `mobmod:textures/entity/camel/camel<sufixo>.png`.
 
 Um resource pack que troque a textura do camelo muda as variantes também. Cada animal descreve a sua textura num `VanillaSkinSpec`, com os pixels dos olhos, um pixel de pelo para as pálpebras e as caixas UV das pálpebras. Ele também pode trocar os tons do melânico, como a raposa, que é um pouco mais escura.
 

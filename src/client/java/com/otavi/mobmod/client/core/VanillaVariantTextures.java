@@ -1,12 +1,16 @@
 package com.otavi.mobmod.client.core;
 
+import java.util.Map;
+import java.util.HashMap;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.otavi.mobmod.MobMod;
 import com.otavi.mobmod.entity.genetics.SkinVariant;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -48,6 +52,8 @@ public final class VanillaVariantTextures {
      */
     private static final float CREASE = 0.15F;
 
+    private static final Map<Identifier, TextureResources> UPLOADED = new HashMap<>();
+
     private VanillaVariantTextures() {
     }
 
@@ -80,11 +86,25 @@ public final class VanillaVariantTextures {
                     recolor(image, spec, variant);
                     paintEyelids(image, spec);
                     var name = spec.texture(variant);
-                    textures.register(name, new DynamicTexture(name::toString, image));
+                    register(textures, name, image);
                 }
             } catch (IOException e) {
                 LOGGER.error("Could not read vanilla texture {}", spec.source(), e);
             }
+        }
+    }
+
+    /**
+     * Uploads the image and puts it under that name, closing what was there before the reload: the texture manager
+     * does not close a texture made outside of it.
+     */
+    private static void register(TextureManager textures, Identifier name, NativeImage image) {
+        var texture = TextureResources.from2dImage(name::toString, image);
+        image.close();
+        textures.registerProvider(name, new ExternalTextureProvider(texture));
+        var previous = UPLOADED.put(name, texture);
+        if (previous != null) {
+            previous.close();
         }
     }
 
@@ -120,7 +140,7 @@ public final class VanillaVariantTextures {
      */
     private static float lightness(int argb) {
         float l = (0.299F * (argb >> 16 & 0xFF) + 0.587F * (argb >> 8 & 0xFF) + 0.114F * (argb & 0xFF)) / 255.0F;
-        return Mth.clamp((l - 0.2F) / 0.65F, 0.0F, 1.0F);
+        return Math.clamp((l - 0.2F) / 0.65F, 0.0F, 1.0F);
     }
 
     private static int lerp(int from, int to, float t) {

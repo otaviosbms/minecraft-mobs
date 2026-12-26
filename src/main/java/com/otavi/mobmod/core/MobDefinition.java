@@ -60,7 +60,7 @@ public final class MobDefinition<T extends Mob> {
         if (builder.spawnEgg) {
             var itemKey = ResourceKey.create(Registries.ITEM, MobMod.id(this.name + "_spawn_egg"));
             this.spawnEgg = Registry.register(BuiltInRegistries.ITEM, itemKey,
-                    new SpawnEggItem(new Item.Properties().setId(itemKey).spawnEgg(this.type)));
+                    new SpawnEggItem(new Item.Properties().setId(itemKey).spawns(this.type)));
         } else {
             this.spawnEgg = null;
         }

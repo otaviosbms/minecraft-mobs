@@ -145,7 +145,7 @@ public class ChimpanzeeModel extends EntityModel<ChimpanzeeRenderState> {
 
         // Head follows where the chimpanzee looks
         this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
-        this.head.yRot = Mth.clamp(state.yRot, -60.0F, 60.0F) * Mth.DEG_TO_RAD;
+        this.head.yRot = Math.clamp(state.yRot, -60.0F, 60.0F) * Mth.DEG_TO_RAD;
 
         if (state.climbing) {
             this.animateClimbing(age);

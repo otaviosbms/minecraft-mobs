@@ -199,7 +199,7 @@ public class KangarooModel extends EntityModel<KangarooRenderState> {
 
         // Head follows where the kangaroo looks, staying level whatever the body does
         this.head.xRot += state.xRot * Mth.DEG_TO_RAD - this.body.xRot;
-        this.head.yRot = Mth.clamp(state.yRot, -60.0F, 60.0F) * Mth.DEG_TO_RAD;
+        this.head.yRot = Math.clamp(state.yRot, -60.0F, 60.0F) * Mth.DEG_TO_RAD;
 
         this.animateSleeping(state, sleep, age);
     }

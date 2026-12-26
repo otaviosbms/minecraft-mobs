@@ -6,6 +6,7 @@ import com.otavi.mobmod.item.feces.FecesItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -14,7 +15,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.level.block.DispenserBlock;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -32,7 +32,7 @@ public final class ModItems {
     /**
      * Thrown by chimpanzees (and players) like a snowball.
      */
-    public static final Item FECES = register("feces", FecesItem::new, new Item.Properties().stacksTo(16),
+    public static final Item FECES = register("feces", FecesItem::new, new Item.Properties().stacksTo(16).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE),
             new Translation("Feces", "Fezes"), CreativeModeTabs.COMBAT, Items.SNOWBALL);
 
     /**
@@ -54,7 +54,6 @@ public final class ModItems {
         for (var entry : ALL) {
             CreativeModeTabEvents.modifyOutputEvent(entry.tab()).register(output -> output.insertAfter(entry.after(), entry.item()));
         }
-        DispenserBlock.registerProjectileBehavior(FECES);
     }
 
     private static <I extends Item> I register(String name, Function<Item.Properties, I> factory, Item.Properties properties,

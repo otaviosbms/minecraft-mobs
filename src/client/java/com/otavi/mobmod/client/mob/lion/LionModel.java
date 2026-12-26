@@ -203,7 +203,7 @@ public class LionModel extends EntityModel<LionRenderState> {
 
         // Head follows where the lion looks
         this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
-        this.head.yRot = Mth.clamp(state.yRot, -50.0F, 50.0F) * Mth.DEG_TO_RAD;
+        this.head.yRot = Math.clamp(state.yRot, -50.0F, 50.0F) * Mth.DEG_TO_RAD;
 
         // Supple cat steps: diagonal legs move together, and the head bobs with each step
         float pos = state.walkAnimationPos;
@@ -273,12 +273,12 @@ public class LionModel extends EntityModel<LionRenderState> {
     private void animateCalls(LionRenderState state) {
         if (state.roarProgress > 0.0F) {
             // Fast to open, held, then closes
-            float roar = Mth.clamp(Mth.sin(state.roarProgress * Mth.PI) * 1.6F, 0.0F, 1.0F);
+            float roar = Math.clamp(Mth.sin(state.roarProgress * Mth.PI) * 1.6F, 0.0F, 1.0F);
             this.head.xRot -= roar * 0.5F;
             this.jaw.xRot += roar * 0.75F;
         }
         if (state.growlProgress > 0.0F) {
-            float growl = Mth.clamp(Mth.sin(state.growlProgress * Mth.PI) * 1.5F, 0.0F, 1.0F);
+            float growl = Math.clamp(Mth.sin(state.growlProgress * Mth.PI) * 1.5F, 0.0F, 1.0F);
             this.head.xRot += growl * 0.25F;
             this.head.y += growl * 1.5F;
             this.jaw.xRot += growl * 0.35F;

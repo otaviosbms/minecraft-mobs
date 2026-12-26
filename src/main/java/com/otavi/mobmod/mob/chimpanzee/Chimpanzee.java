@@ -304,8 +304,8 @@ public class Chimpanzee extends ModAnimal {
         }
         Vec3 position = this.position();
         double dy = this.slideTarget.y - position.y;
-        double dx = Mth.clamp(this.slideTarget.x - position.x, -0.1, 0.1);
-        double dz = Mth.clamp(this.slideTarget.z - position.z, -0.1, 0.1);
+        double dx = Math.clamp(this.slideTarget.x - position.x, -0.1, 0.1);
+        double dz = Math.clamp(this.slideTarget.z - position.z, -0.1, 0.1);
         this.setDeltaMovement(Vec3.ZERO);
         // Without physics nothing updates onGround: clear it so the client plays the climbing animation
         this.setOnGround(false);
@@ -314,7 +314,7 @@ public class Chimpanzee extends ModAnimal {
             this.stopTrunkSlide();
             return true;
         }
-        this.setPos(position.x + dx, position.y + Mth.clamp(dy, -this.slideSpeed, this.slideSpeed), position.z + dz);
+        this.setPos(position.x + dx, position.y + Math.clamp(dy, -this.slideSpeed, this.slideSpeed), position.z + dz);
         return false;
     }
 

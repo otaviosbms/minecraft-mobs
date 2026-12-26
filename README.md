@@ -4,9 +4,9 @@ Mod de mobs para Minecraft feito com **Fabric**. Adiciona animais novos e adapta
 
 | | |
 |---|---|
-| Minecraft | 26.3 |
-| Fabric Loader | ≥ 0.19.5 |
-| Fabric API | 0.161.0+26.3 |
+| Minecraft | 26.4.1 |
+| Fabric Loader | ≥ 0.20.1 |
+| Fabric API | 0.170.1+26.4.1 |
 | Java | 25 |
 | Versão do mod | 0.1.0 |
 
@@ -44,7 +44,7 @@ Clique no nome para ver a ficha completa.
 
 ## Como usar
 
-1. Instale o [Fabric Loader](https://fabricmc.net/use/) para o Minecraft 26.3.
+1. Instale o [Fabric Loader](https://fabricmc.net/use/) para o Minecraft 26.4.1.
 2. Coloque o [Fabric API](https://modrinth.com/mod/fabric-api) na pasta `mods`.
 3. Coloque o `mobmod-0.1.0.jar` na pasta `mods`.
 
